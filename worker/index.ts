@@ -70,6 +70,7 @@ async function runProbe(request: Request, env: Bindings) {
   }
   const reply = completion.safeParse(await env.AI.run(model, {
     messages, tools, tool_choice: input.turn === 'start' ? 'required' : 'none',
+    ...(input.turn === 'finish' ? { response_format: { type: 'json_object' } } : {}),
     parallel_tool_calls: false, max_completion_tokens: 1024, stream: false,
     chat_template_kwargs: { enable_thinking: false },
   }))
