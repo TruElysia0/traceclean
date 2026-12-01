@@ -113,6 +113,29 @@ export default {
       const parsed = requestSchema.safeParse(value)
       if (!parsed.success) return json({ error: 'Invalid agent request.' }, 400)
       const { goal, context, history } = parsed.data
+      const previews = history.filter((h) => h.call.function.name === 'preview_recipe')
+      let currentPreview: string | undefined
+      if (previews.length) {
+        try {
+          const result = JSON.parse(previews.at(-1)!.result)
+          if (typeof result?.preview_id === 'string' && /^p_[0-9a-f]{16}$/.test(result.preview_id))
+            currentPreview = result.preview_id
+        } catch {
+          return json({ error: 'Invalid preview tool result.' }, 400)
+        }
+      }
+      const available = tools.filter(({ function: fn }) => {
+        if (fn.name === 'finish_plan') return !!currentPreview
+        if (previews.length >= 2) return false
+        return true
+      }).map((tool) => tool.function.name === 'finish_plan' ? {
+        ...tool, function: { ...tool.function, description: descriptions.finish_plan + ' Current ID: ' + currentPreview,
+          parameters: { type: 'object', ...signatures.finish_plan, properties: {
+            ...signatures.finish_plan.properties, preview_id: { type: 'string', enum: [currentPreview] },
+          } },
+        },
+      } : tool)
+      if (!available.length) return json({error:'Preview budget exhausted without a valid plan.'},422)
       const messages: unknown[] = [
         {
           role: 'system',
@@ -130,7 +153,7 @@ export default {
       const response = completion.safeParse(
         await env.AI.run(model, {
           messages,
-          tools,
+          tools: available,
           temperature: 0,
           tool_choice: 'required',
           parallel_tool_calls: false,
