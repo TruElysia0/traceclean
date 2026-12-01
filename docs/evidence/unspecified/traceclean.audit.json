@@ -1,6 +1,6 @@
 {
   "appVersion": "1.0",
-  "revision": "913c286fa0f3ca03db7dedbff79c1aa4cfd7dfb1",
+  "revision": "55c791ebdb8d66e33c1b54b003b8d15ffdf80366",
   "engineVersion": 1,
   "input": {
     "filename": "unknown.csv",
@@ -32,24 +32,24 @@
     ]
   },
   "execution": {
-    "id": "a6ef0d55-8904-489e-abad-6a388923811d",
-    "started": "2026-12-01T07:41:34.542Z",
+    "id": "7fe3c7e9-e044-426e-a769-7c2a87f24eab",
+    "started": "2026-12-01T08:11:58.359Z",
     "model": "@cf/zai-org/glm-4.7-flash",
     "goal": "Convert duration to a new duration_s column in seconds. Preserve values with unknown source units.",
     "trace": [
       {
         "turn": 1,
-        "ms": 1769,
+        "ms": 5146,
         "tool": "preview_recipe",
-        "callId": "chatcmpl-tool-8a7d06e5d098862f",
+        "callId": "chatcmpl-tool-bedb08bb76ef446e",
         "usage": {
           "prompt_tokens": 820,
-          "completion_tokens": 45,
-          "total_tokens": 865
+          "completion_tokens": 46,
+          "total_tokens": 866
         },
-        "responseId": "chatcmpl-8399f99d9827ed23",
+        "responseId": "chatcmpl-b0e40341a591c4e7",
         "args": {
-          "recipe_json": "[{\"op\":\"convert_unit\",\"column\":\"c001\",\"target\":\"s\",\"name\":\"duration_s\",\"default_unit\":null,\"basis\":\"\"}]"
+          "recipe_json": "[{\"op\":\"convert_unit\",\"column\":\"c001\",\"target\":\"s\",\"name\":\"duration_s\",\"default_unit\":\"s\",\"basis\":\"duration\"}]"
         },
         "result": {
           "preview_id": "p_356414cb09792d03",
@@ -86,17 +86,17 @@
       },
       {
         "turn": 2,
-        "ms": 2749,
+        "ms": 2011,
         "tool": "preview_recipe",
-        "callId": "chatcmpl-tool-b5e889134e849e96",
+        "callId": "chatcmpl-tool-8c300a64a91dfcd8",
         "usage": {
-          "prompt_tokens": 1131,
-          "completion_tokens": 123,
-          "total_tokens": 1254
+          "prompt_tokens": 1133,
+          "completion_tokens": 47,
+          "total_tokens": 1180
         },
-        "responseId": "chatcmpl-9f2ee780e62ebf0b",
+        "responseId": "chatcmpl-808335d3e7859cc5",
         "args": {
-          "recipe_json": "[{\"op\":\"convert_unit\",\"column\":\"c001\",\"target\":\"s\",\"name\":\"duration_s\",\"default_unit\":null,\"basis\":\"\"}]"
+          "recipe_json": "[{\"op\":\"convert_unit\",\"column\":\"c001\",\"target\":\"s\",\"name\":\"duration_s\",\"default_unit\":\"s\",\"basis\":\"duration\"}]"
         },
         "result": {
           "preview_id": "p_356414cb09792d03",
@@ -133,18 +133,18 @@
       },
       {
         "turn": 3,
-        "ms": 2256,
+        "ms": 1815,
         "tool": "finish_plan",
-        "callId": "chatcmpl-tool-a8cf99c4e00ac9fb",
+        "callId": "chatcmpl-tool-9ccb451e16f9c934",
         "usage": {
-          "prompt_tokens": 894,
-          "completion_tokens": 72,
-          "total_tokens": 966
+          "prompt_tokens": 898,
+          "completion_tokens": 79,
+          "total_tokens": 977
         },
-        "responseId": "chatcmpl-a16ee86aa51d6e21",
+        "responseId": "chatcmpl-beaacefc86f9e272",
         "args": {
           "preview_id": "p_356414cb09792d03",
-          "summary": "Added duration_s column with values in seconds. Row 1 (1500) has an unspecified unit and is left empty. Row 2 (2 s) converted to 2 seconds.",
+          "summary": "Converted duration to duration_s in seconds. Values with unknown source units are preserved as unspecified_unit (e.g., 1500). Values with explicit units (e.g., 2 s) are converted to 2 seconds.",
           "unresolved": []
         },
         "result": {
@@ -152,8 +152,10 @@
         }
       }
     ],
-    "summary": "Added duration_s column with values in seconds. Row 1 (1500) has an unspecified unit and is left empty. Row 2 (2 s) converted to 2 seconds.",
-    "unresolved": [],
+    "summary": "Preview covers 2 records, 0 changed original cells and 1 generated values.",
+    "unresolved": [
+      "duration · unspecified_unit: 1 · #1 (Cannot convert \"1500\" to s)"
+    ],
     "preview_id": "p_356414cb09792d03"
   },
   "headers": [

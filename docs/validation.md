@@ -1,5 +1,25 @@
 # TraceClean validation
 
+## Independent review corrections, December 1 (UTC+8)
+
+The independent reviewer reproduced two errors on `a904008`. A negated statement about milliseconds authorized a bare duration conversion. The final model message also described unmapped and missing cells incorrectly. The corrected application revision is `55c791ebdb8d66e33c1b54b003b8d15ffdf80366`. The earlier observations and downloads remain available in the [pre-review evidence snapshot](https://github.com/TruElysia0/traceclean/tree/a904008/docs/evidence).
+
+The browser now checks whole affirmative declarations, their source-column identity, and agreement between recognized source units. Ambiguous instructions clear the proposed default before computing or identifying the preview. A saved default must also carry compatible evidence when executed. Review and audit summaries come from the deterministic result, including the same issue facts after replay. Original model arguments remain in the tool trace.
+
+**Controlled production regression.** An anonymous Edge context opened the real application and intercepted only the model endpoint. The fixture proposed ms with an empty basis for the reviewer's exact negated goal, then supplied the browser's preview ID alongside deliberately inaccurate model prose. The cleaned CSV contained `1500,` and `2 s,2`. The first result was classified as unspecified_unit, the recipe contained a null default and empty basis, and the audit omitted the fabricated issue from its execution summary. Apply and same-file replay matched. This check used zero provider inference. On the first attempt the automation timed out waiting for the file input before submitting a goal. An independent reload returned HTTP 200 for HTML, CSS and JavaScript, and the subsequent controlled run passed.
+
+**Real GLM observations on the corrected build.**
+
+| Default input | Completed / attempted runs | Observations |
+| --- | --- | --- |
+| Synthetic log | 3 / 3 | All nine requests returned HTTP 200. Each run produced the same preview ID, 15 modified cells and 11 generated values. Every exported ID, status and duration matched the independent 16-row golden. No provider 3030 occurred in these three runs. |
+| Palmer Penguins | 1 / 3 | The first two runs reached profile_dataset, then returned HTTP 502 / provider 3030 on request two. The failing Ray IDs were `a6309e44df1bd8c4-SIN` and `a630a1b05c7b1355-SIN`. The third run completed in four HTTP 200 calls. The 344 source rows and all derived masses matched independent checks, with 342 values generated and two left missing. The first record retained `body_mass_g` as evidence for 3750 g → 3.75 kg. |
+| Ordinary unspecified source | 1 / 1 | Three HTTP 200 calls. Bare 1500 remained unresolved and explicit 2 s yielded 2. |
+
+All five completed live runs applied and replayed without another outbound model request. The live downloads and replays agreed on CSV bytes, diffs, issues, derived provenance, duplicate groups, metrics, recipe and execution.unresolved. On the synthetic review screen the issue list matched the downloaded audit verbatim. Unmapped success values were pending at record 8 and ? at record 11. Missing values were note at record 4, duration at record 7 and success at record 12. The prior real Penguins recipe also replayed on the corrected build with 2,752 unchanged source fields, 19 original missing cells and zero model requests.
+
+Four local Vitest tests passed, including the independent golden, CSV boundaries, replay equivalence and the new negated/conditional/conflicting/cross-column unit cases. Lint and the production build passed. The public API can still return provider 3030. See the [round-two receipts and per-turn results](evidence/round2-regression.json) and [downloaded files](evidence).
+
 ## Phase 1 and 2 implementation checks
 
 On December 1, the deterministic synthetic golden matched all 16 expected duration and success values, 15 final changed source cells, 11 generated values, five unfilled derived cells, three original missing cells and one raw duplicate group with two members. The large duration converted to `9007199254740.993` seconds. Tests independently cover immutable raw records, identical preview/apply/reimported-recipe results, a mismatched original hash, quoted multiline UTF-8, leading zeros, negative values, safe export positions, malformed headers/widths and input limits. Run `npm test`.

@@ -1,25 +1,26 @@
 {
-  "revision": "88ec17765df795f8cf818762eb13c6cd306bf21f",
+  "responseSource": "live Workers AI",
+  "revision": "55c791ebdb8d66e33c1b54b003b8d15ffdf80366",
   "origin": "https://traceclean.yaopenghan01.workers.dev",
-  "asset": "/assets/index-DnNccur4.js",
-  "time": "2026-12-01T07:44:01.300Z",
+  "asset": "/assets/index-Bci19wov.js",
+  "time": "2026-12-01T08:15:18.022Z",
   "anonymous": true,
   "requests": [
     {
       "status": 200,
-      "ray": "a630765d5cf4fd9b-SIN"
+      "ray": "a630a3c0efc79ca5-SIN"
     },
     {
       "status": 200,
-      "ray": "a63076769e0bfd9b-SIN"
+      "ray": "a630a4084ca99ca5-SIN"
     },
     {
       "status": 200,
-      "ray": "a63076ac1d03fd9b-SIN"
+      "ray": "a630a415afed9ca5-SIN"
     },
     {
       "status": 200,
-      "ray": "a63076b69cdffd9b-SIN"
+      "ray": "a630a41eaf429ca5-SIN"
     }
   ],
   "applyModelRequests": 0,

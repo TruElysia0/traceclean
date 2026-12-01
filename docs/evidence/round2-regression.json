@@ -1,0 +1,481 @@
+{
+  "revision": "55c791ebdb8d66e33c1b54b003b8d15ffdf80366",
+  "controlled": {
+    "responseSource": "controlled browser regression; no provider inference",
+    "revision": "55c791ebdb8d66e33c1b54b003b8d15ffdf80366",
+    "origin": "https://traceclean.yaopenghan01.workers.dev",
+    "asset": "/assets/index-Bci19wov.js",
+    "time": "2026-12-01T08:11:04.227Z",
+    "anonymous": true,
+    "requests": [
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      }
+    ],
+    "applyModelRequests": 0,
+    "replayVerified": true,
+    "rows": [
+      [
+        "1500",
+        ""
+      ],
+      [
+        "2 s",
+        "2"
+      ]
+    ],
+    "unresolved": [
+      "duration · unspecified_unit: 1 · #1 (Cannot convert \"1500\" to s)"
+    ]
+  },
+  "penguinsPriorRecipe": {
+    "time": "2026-12-01T08:15:10.244Z",
+    "revision": "55c791ebdb8d66e33c1b54b003b8d15ffdf80366",
+    "rows": 344,
+    "unchangedSourceFields": 2752,
+    "converted": 342,
+    "missingMass": 2,
+    "originalMissing": 19,
+    "first": {
+      "row_id": "r000001",
+      "column_id": "d1",
+      "source_id": "c006",
+      "raw": "3750",
+      "input": "3750",
+      "unit": "g",
+      "basis": "body_mass_g",
+      "result": "3.75",
+      "status": "success",
+      "operation": "op1"
+    },
+    "outboundModelRequests": 0
+  },
+  "live": [
+    {
+      "scenario": "synthetic",
+      "attempt": "trial1",
+      "responseSource": "live Workers AI",
+      "revision": "55c791ebdb8d66e33c1b54b003b8d15ffdf80366",
+      "origin": "https://traceclean.yaopenghan01.workers.dev",
+      "asset": "/assets/index-Bci19wov.js",
+      "time": "2026-12-01T08:10:41.425Z",
+      "anonymous": true,
+      "requests": [
+        {
+          "status": 200,
+          "ray": "a6309d3e783a879f-SIN"
+        },
+        {
+          "status": 200,
+          "ray": "a6309d4d4b91879f-SIN"
+        },
+        {
+          "status": 200,
+          "ray": "a6309d68bab8879f-SIN"
+        }
+      ],
+      "applyModelRequests": 0,
+      "replayVerified": true,
+      "previewId": "p_d6a54006b56bc15b",
+      "units": [
+        {
+          "op": "convert_unit",
+          "column": "c002",
+          "target": "s",
+          "name": "duration_s",
+          "default_unit": "ms",
+          "basis": "Bare duration is ms"
+        }
+      ],
+      "facts": [
+        "success · unmapped: 2 · #8 (Unmapped value \"pending\"), #11 (Unmapped value \"?\")",
+        "duration · unsupported_unit: 1 · #9 (Cannot convert \"2 h\" to s)",
+        "duration · invalid_number: 3 · #10 (Cannot convert \"fast\" to s), #11 (Cannot convert \"1,000 ms\" to s), #12 (Cannot convert \"NA\" to s)",
+        "note · missing: 1 · #4",
+        "duration · missing: 1 · #7",
+        "success · missing: 1 · #12"
+      ],
+      "tools": [
+        {
+          "tool": "profile_dataset",
+          "callId": "chatcmpl-tool-9f50ab177231ea69",
+          "ms": 2343,
+          "usage": {
+            "prompt_tokens": 950,
+            "completion_tokens": 28,
+            "total_tokens": 978
+          }
+        },
+        {
+          "tool": "preview_recipe",
+          "callId": "chatcmpl-tool-9f6ac1418ed60ad3",
+          "ms": 4320,
+          "usage": {
+            "prompt_tokens": 1450,
+            "completion_tokens": 200,
+            "total_tokens": 1650
+          }
+        },
+        {
+          "tool": "finish_plan",
+          "callId": "chatcmpl-tool-a8efe4657142dde4",
+          "ms": 18214,
+          "usage": {
+            "prompt_tokens": 2309,
+            "completion_tokens": 144,
+            "total_tokens": 2453
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "synthetic",
+      "attempt": "trial2",
+      "responseSource": "live Workers AI",
+      "revision": "55c791ebdb8d66e33c1b54b003b8d15ffdf80366",
+      "origin": "https://traceclean.yaopenghan01.workers.dev",
+      "asset": "/assets/index-Bci19wov.js",
+      "time": "2026-12-01T08:11:44.035Z",
+      "anonymous": true,
+      "requests": [
+        {
+          "status": 200,
+          "ray": "a6309efb680ddc19-SIN"
+        },
+        {
+          "status": 200,
+          "ray": "a6309f041d63dc19-SIN"
+        },
+        {
+          "status": 200,
+          "ray": "a6309f4ffbf6dc19-SIN"
+        }
+      ],
+      "applyModelRequests": 0,
+      "replayVerified": true,
+      "previewId": "p_d6a54006b56bc15b",
+      "units": [
+        {
+          "op": "convert_unit",
+          "column": "c002",
+          "target": "s",
+          "name": "duration_s",
+          "default_unit": "ms",
+          "basis": "Bare duration is ms"
+        }
+      ],
+      "facts": [
+        "success · unmapped: 2 · #8 (Unmapped value \"pending\"), #11 (Unmapped value \"?\")",
+        "duration · unsupported_unit: 1 · #9 (Cannot convert \"2 h\" to s)",
+        "duration · invalid_number: 3 · #10 (Cannot convert \"fast\" to s), #11 (Cannot convert \"1,000 ms\" to s), #12 (Cannot convert \"NA\" to s)",
+        "note · missing: 1 · #4",
+        "duration · missing: 1 · #7",
+        "success · missing: 1 · #12"
+      ],
+      "tools": [
+        {
+          "tool": "profile_dataset",
+          "callId": "chatcmpl-tool-b425f8f5f77d1842",
+          "ms": 1397,
+          "usage": {
+            "prompt_tokens": 950,
+            "completion_tokens": 28,
+            "total_tokens": 978
+          }
+        },
+        {
+          "tool": "preview_recipe",
+          "callId": "chatcmpl-tool-94021cb9b162988b",
+          "ms": 12122,
+          "usage": {
+            "prompt_tokens": 1450,
+            "completion_tokens": 123,
+            "total_tokens": 1573
+          }
+        },
+        {
+          "tool": "finish_plan",
+          "callId": "chatcmpl-tool-be152f73eb5d9b03",
+          "ms": 2883,
+          "usage": {
+            "prompt_tokens": 2309,
+            "completion_tokens": 123,
+            "total_tokens": 2432
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "synthetic",
+      "attempt": "trial3",
+      "responseSource": "live Workers AI",
+      "revision": "55c791ebdb8d66e33c1b54b003b8d15ffdf80366",
+      "origin": "https://traceclean.yaopenghan01.workers.dev",
+      "asset": "/assets/index-Bci19wov.js",
+      "time": "2026-12-01T08:12:40.853Z",
+      "anonymous": true,
+      "requests": [
+        {
+          "status": 200,
+          "ray": "a630a064b96ebbee-SIN"
+        },
+        {
+          "status": 200,
+          "ray": "a630a06ab8f1bbee-SIN"
+        },
+        {
+          "status": 200,
+          "ray": "a630a08dca2ebbee-SIN"
+        }
+      ],
+      "applyModelRequests": 0,
+      "replayVerified": true,
+      "previewId": "p_d6a54006b56bc15b",
+      "units": [
+        {
+          "op": "convert_unit",
+          "column": "c002",
+          "target": "s",
+          "name": "duration_s",
+          "default_unit": "ms",
+          "basis": "Bare duration is ms"
+        }
+      ],
+      "facts": [
+        "success · unmapped: 2 · #8 (Unmapped value \"pending\"), #11 (Unmapped value \"?\")",
+        "duration · unsupported_unit: 1 · #9 (Cannot convert \"2 h\" to s)",
+        "duration · invalid_number: 3 · #10 (Cannot convert \"fast\" to s), #11 (Cannot convert \"1,000 ms\" to s), #12 (Cannot convert \"NA\" to s)",
+        "note · missing: 1 · #4",
+        "duration · missing: 1 · #7",
+        "success · missing: 1 · #12"
+      ],
+      "tools": [
+        {
+          "tool": "profile_dataset",
+          "callId": "chatcmpl-tool-bd0dc0690e9ec3da",
+          "ms": 954,
+          "usage": {
+            "prompt_tokens": 950,
+            "completion_tokens": 28,
+            "total_tokens": 978
+          }
+        },
+        {
+          "tool": "preview_recipe",
+          "callId": "chatcmpl-tool-91f014794f450ede",
+          "ms": 5602,
+          "usage": {
+            "prompt_tokens": 1450,
+            "completion_tokens": 169,
+            "total_tokens": 1619
+          }
+        },
+        {
+          "tool": "finish_plan",
+          "callId": "chatcmpl-tool-9f84269a5607c48d",
+          "ms": 9106,
+          "usage": {
+            "prompt_tokens": 2309,
+            "completion_tokens": 154,
+            "total_tokens": 2463
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "penguins",
+      "attempt": "observed",
+      "error": "Workers AI is unavailable (provider 3030). Your local data is preserved.",
+      "requests": [
+        {
+          "status": 200,
+          "ray": "a6309e3c9cb6d8c4-SIN"
+        },
+        {
+          "status": 502,
+          "ray": "a6309e44df1bd8c4-SIN"
+        }
+      ]
+    },
+    {
+      "scenario": "penguins",
+      "attempt": "retry",
+      "error": "Workers AI is unavailable (provider 3030). Your local data is preserved.",
+      "requests": [
+        {
+          "status": 200,
+          "ray": "a630a1a38ef51355-SIN"
+        },
+        {
+          "status": 502,
+          "ray": "a630a1b05c7b1355-SIN"
+        }
+      ]
+    },
+    {
+      "scenario": "penguins",
+      "attempt": "trial3",
+      "responseSource": "live Workers AI",
+      "revision": "55c791ebdb8d66e33c1b54b003b8d15ffdf80366",
+      "origin": "https://traceclean.yaopenghan01.workers.dev",
+      "asset": "/assets/index-Bci19wov.js",
+      "time": "2026-12-01T08:15:18.022Z",
+      "anonymous": true,
+      "requests": [
+        {
+          "status": 200,
+          "ray": "a630a3c0efc79ca5-SIN"
+        },
+        {
+          "status": 200,
+          "ray": "a630a4084ca99ca5-SIN"
+        },
+        {
+          "status": 200,
+          "ray": "a630a415afed9ca5-SIN"
+        },
+        {
+          "status": 200,
+          "ray": "a630a41eaf429ca5-SIN"
+        }
+      ],
+      "applyModelRequests": 0,
+      "replayVerified": true,
+      "previewId": "p_76c8ab980cd9a005",
+      "units": [
+        {
+          "op": "convert_unit",
+          "column": "c006",
+          "target": "kg",
+          "name": "body_mass_kg",
+          "default_unit": "g",
+          "basis": "body_mass_g"
+        }
+      ],
+      "facts": [
+        "bill_length_mm · missing: 2 · #4, #272",
+        "bill_depth_mm · missing: 2 · #4, #272",
+        "flipper_length_mm · missing: 2 · #4, #272",
+        "body_mass_g · missing: 2 · #4, #272",
+        "sex · missing: 11 · #4, #9, #10, …"
+      ],
+      "tools": [
+        {
+          "tool": "profile_dataset",
+          "callId": "chatcmpl-tool-8340990ba9d89e57",
+          "ms": 11398,
+          "usage": {
+            "prompt_tokens": 991,
+            "completion_tokens": 44,
+            "total_tokens": 1035
+          }
+        },
+        {
+          "tool": "preview_recipe",
+          "callId": "chatcmpl-tool-b87de0da1e4bc836",
+          "ms": 2126,
+          "usage": {
+            "prompt_tokens": 1825,
+            "completion_tokens": 51,
+            "total_tokens": 1876
+          }
+        },
+        {
+          "tool": "preview_recipe",
+          "callId": "chatcmpl-tool-b27f3af93f580ed2",
+          "ms": 1397,
+          "usage": {
+            "prompt_tokens": 2175,
+            "completion_tokens": 52,
+            "total_tokens": 2227
+          }
+        },
+        {
+          "tool": "finish_plan",
+          "callId": "chatcmpl-tool-ba4629a0a38969d2",
+          "ms": 20178,
+          "usage": {
+            "prompt_tokens": 1975,
+            "completion_tokens": 92,
+            "total_tokens": 2067
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "unspecified",
+      "attempt": "observed",
+      "responseSource": "live Workers AI",
+      "revision": "55c791ebdb8d66e33c1b54b003b8d15ffdf80366",
+      "origin": "https://traceclean.yaopenghan01.workers.dev",
+      "asset": "/assets/index-Bci19wov.js",
+      "time": "2026-12-01T08:12:07.865Z",
+      "anonymous": true,
+      "requests": [
+        {
+          "status": 200,
+          "ray": "a6309fc0c8769c4d-SIN"
+        },
+        {
+          "status": 200,
+          "ray": "a6309fe108db9c4d-SIN"
+        },
+        {
+          "status": 200,
+          "ray": "a6309fed9d179c4d-SIN"
+        }
+      ],
+      "applyModelRequests": 0,
+      "replayVerified": true,
+      "previewId": "p_356414cb09792d03",
+      "units": [
+        {
+          "op": "convert_unit",
+          "column": "c001",
+          "target": "s",
+          "name": "duration_s",
+          "default_unit": null,
+          "basis": ""
+        }
+      ],
+      "facts": [
+        "duration · unspecified_unit: 1 · #1 (Cannot convert \"1500\" to s)"
+      ],
+      "tools": [
+        {
+          "tool": "preview_recipe",
+          "callId": "chatcmpl-tool-bedb08bb76ef446e",
+          "ms": 5146,
+          "usage": {
+            "prompt_tokens": 820,
+            "completion_tokens": 46,
+            "total_tokens": 866
+          }
+        },
+        {
+          "tool": "preview_recipe",
+          "callId": "chatcmpl-tool-8c300a64a91dfcd8",
+          "ms": 2011,
+          "usage": {
+            "prompt_tokens": 1133,
+            "completion_tokens": 47,
+            "total_tokens": 1180
+          }
+        },
+        {
+          "tool": "finish_plan",
+          "callId": "chatcmpl-tool-9ccb451e16f9c934",
+          "ms": 1815,
+          "usage": {
+            "prompt_tokens": 898,
+            "completion_tokens": 79,
+            "total_tokens": 977
+          }
+        }
+      ]
+    }
+  ]
+}

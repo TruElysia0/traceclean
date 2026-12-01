@@ -1,21 +1,22 @@
 {
-  "revision": "913c286fa0f3ca03db7dedbff79c1aa4cfd7dfb1",
+  "responseSource": "live Workers AI",
+  "revision": "55c791ebdb8d66e33c1b54b003b8d15ffdf80366",
   "origin": "https://traceclean.yaopenghan01.workers.dev",
-  "asset": "/assets/index-F0hPRX64.js",
-  "time": "2026-12-01T07:42:58.579Z",
+  "asset": "/assets/index-Bci19wov.js",
+  "time": "2026-12-01T08:10:41.425Z",
   "anonymous": true,
   "requests": [
     {
       "status": 200,
-      "ray": "a63074c0685cfd88-SIN"
+      "ray": "a6309d3e783a879f-SIN"
     },
     {
       "status": 200,
-      "ray": "a63074c9e87dfd88-SIN"
+      "ray": "a6309d4d4b91879f-SIN"
     },
     {
       "status": 200,
-      "ray": "a63074e84e60fd88-SIN"
+      "ray": "a6309d68bab8879f-SIN"
     }
   ],
   "applyModelRequests": 0,
