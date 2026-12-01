@@ -7,6 +7,7 @@ import type { Dataset, Result } from './data'
 import type { Recipe } from '../shared/contracts'
 import { recipeSchema } from '../shared/contracts'
 import { Evidence } from './Evidence'
+import { revision } from '../shared/build'
 
 const penguinHash = 'f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93'
 const penguinGoal =
@@ -268,6 +269,7 @@ export default function App() {
       JSON.stringify(
         {
           appVersion: '1.0',
+          revision,
           engineVersion: 1,
           input: {
             filename: d.name,

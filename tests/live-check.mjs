@@ -22,6 +22,8 @@ try {
   })
   const response = await page.goto(origin, { timeout: 60000 })
   assert.equal(response.status(), 200)
+  const health = await (await ctx.request.get(origin + '/api/health')).json()
+  if (process.env.EXPECT_BUILD) assert.ok(health.revision?.startsWith(process.env.EXPECT_BUILD), 'Expected deployment is not live yet')
   if (scenario === 'unspecified') {
     await page
       .locator('input[type=file]')
@@ -79,6 +81,7 @@ try {
   assert.equal(requests.length, before)
   const audit = JSON.parse(await fs.readFile(path.join(out, 'traceclean.audit.json'), 'utf8'))
   const receipt = {
+    revision: health.revision,
     origin,
     asset: await page.locator('script[type=module]').first().getAttribute('src'),
     time: new Date().toISOString(),

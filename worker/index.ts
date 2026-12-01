@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { revision } from '../shared/build'
 import { callSchema, model, requestSchema } from '../shared/contracts'
 interface Bindings {
   AI: { run(model: string, input: Record<string, unknown>): Promise<unknown> }
@@ -87,6 +88,7 @@ export default {
         service: 'TraceClean',
         model,
         version: '1.0',
+        revision,
         aiBound: !!env.AI,
         limiterBound: !!env.MODEL_LIMIT,
       })
