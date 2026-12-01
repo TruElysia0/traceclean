@@ -8,7 +8,7 @@ const steps = z.array(z.discriminatedUnion('op', [
   z.strictObject({ op: z.literal('trim_whitespace'), columns: z.array(column).min(1).max(40) }),
   z.strictObject({ op: z.literal('map_values'), column, mapping: z.record(z.string(), short), canonical: z.array(short).min(1).max(40) }),
   z.strictObject({ op: z.literal('convert_unit'), column, target: unit.exclude(['ms','min']), name: short.min(1),
-    default_unit: unit.nullable(), basis: z.string().max(500) }),
+    default_unit: unit.nullish().transform(v=>v??null), basis: z.string().max(500).default('') }),
 ])).max(8)
 export type Step = z.infer<typeof steps>[number]
 export const recipeSchema = z.strictObject({

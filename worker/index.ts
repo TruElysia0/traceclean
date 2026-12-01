@@ -16,7 +16,7 @@ const signatures={
   inspect_rows:{properties:{rows:list,columns:list},required:['rows','columns']},
   preview_recipe:{properties:{steps:{type:'array',items:{type:'object',properties:{
     op:{type:'string',enum:['trim_whitespace','map_values','convert_unit']},columns:list,column:{type:'string'},mapping:{type:'object'},canonical:list,
-    target:{type:'string',enum:['s','mm','cm','m','g','kg']},name:{type:'string'},default_unit:{type:['string','null']},basis:{type:'string'},
+    target:{type:'string',enum:['s','mm','cm','m','g','kg']},name:{type:'string'},default_unit:{type:'string',description:'Omit or use null when there is no source unit.'},basis:{type:'string'},
   },required:['op']},description:'Submit ALL requested transforms together. trim_whitespace uses only columns. map_values uses only column, mapping, canonical. convert_unit uses only column, target, name, default_unit, basis. Do not add steps for missing or duplicate flags; the executor always reports them.'}},required:['steps']},
   finish_plan:{properties:{preview_id:{type:'string'},summary:{type:'string'},unresolved:list},required:['preview_id','summary','unresolved']},
 }
