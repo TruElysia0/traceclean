@@ -28,14 +28,30 @@ The synthetic fixture contains 16 deliberately constructed anomaly cases. Palmer
 
 One browser-driven agent uses four tools: `profile_dataset`, `inspect_rows`, `preview_recipe`, and `finish_plan`. The Cloudflare Worker fixes the model, system prompt and tool definitions. It calls Workers AI once per `POST /api/agent/step`. Assistant tool calls are paired with their local results using the original call IDs. A finish call must reference a validated preview. The browser uses the same deterministic executor for preview, apply and replay.
 
+~~~mermaid
+flowchart LR
+    goal["CSV + cleaning goal"] --> browser["TraceClean in the browser"]
+    browser -->|"Goal, metadata, limited samples and tool results"| worker["Cloudflare Worker"]
+    worker <-->|"One inference per request"| glm["GLM-4.7-Flash via Workers AI"]
+    worker -->|"Structured tool call"| browser
+    browser --> tools["Profile, inspect, preview, finish"]
+    tools --> engine["Deterministic preview, apply and replay"]
+    engine --> output["Cleaned CSV, audit and recipe"]
+    recipe["Original CSV + saved recipe"] --> engine
+~~~
+
 Analyze sends the goal, column metadata, statistics and limited sample values. The full file, diff and results stay in browser memory. Refresh clears the workbench. Runs allow up to six requests including one transient network retry, two previews and eight operations per recipe. Cancel ends client processing. Each request has a 60-second timeout. Free Workers AI quotas and an approximate per-IP, per-location rate limit of 12 requests per minute can limit live analysis. An imported recipe works without model quota.
 
 ## Development and deployment
 
 Use Node 24 and npm 11. Run `npm ci`, `npm test`, `npm run lint`, `npm run build`, or `npm run dev`. Local dev starts without acquiring a remote AI session. For opt-in real local inference with an authorized free account, set `TRACECLEAN_REMOTE_AI=1` before starting Vite. The deployed Worker uses AI and MODEL_LIMIT bindings and serves the Vite static assets. Workers Builds deploys main from the connected GitHub repository. With an authorized account, `npm run deploy` builds and deploys.
 
-The production model is `@cf/zai-org/glm-4.7-flash`. Only API routes use Worker-first routing. The app uses the provider's free default domain. See the [observed validation results](docs/validation.md).
+The production model is `@cf/zai-org/glm-4.7-flash`. Only API routes use Worker-first routing. The app uses the Workers Free plan and default domain. Workers AI provides 10,000 free neurons per day, resetting at 00:00 UTC. Provider error 3030 occurred in recorded Penguins runs. A failed live analysis preserves the input and any previously applied result. [Cloudflare pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+
+## Hackathon build and validation
+
+The walkthrough uses deployed revision [`aeba3da`](https://github.com/TruElysia0/traceclean/commit/aeba3da6e2820d846959d8c571cdde8edacbfde6). The synthetic test passed all 16 independently expected rows. Independent validation checked that all original Palmer Penguins fields stayed unchanged, with 342 masses converted to kilograms and two missing masses left empty. A separate upload checked unknown source units, and a controlled browser regression tried an unsupported default against an explicitly negated instruction. Apply and same-file replay matched on the reviewed outputs. [Validation and receipts](docs/validation.md) · [Walkthrough and screenshots](docs/demo-script.md)
 
 ## Third-party and AI disclosure
 
-Created during the Zyrelyx sprint with Codex assistance. The foundation uses the official create-vite React TypeScript starter (9.3.4) and Cloudflare React Workers with Assets template (create-cloudflare 2.75.2). React/Vite/TypeScript render and type-check the workbench. Papa Parse handles CSV, Decimal.js performs decimal conversions, Zod validates contracts, and Vitest checks deterministic behavior. Upstream packages retain their licenses and versions in the lockfile. Workers AI selects tools and proposes plans at runtime. Browser code computes and records the results.
+Created during the Zyrelyx sprint with Codex assistance for code, tests, validation, submission copy and walkthrough captions. The foundation uses the official create-vite React TypeScript starter (9.3.4) and Cloudflare React Workers with Assets template (create-cloudflare 2.75.2). React/Vite/TypeScript render and type-check the workbench. Papa Parse handles CSV, Decimal.js performs decimal conversions, Zod validates contracts, and Vitest checks deterministic behavior. Upstream packages retain their licenses and versions in the lockfile. Workers AI selects tools and proposes plans at runtime. Browser code computes and records the results. The original project code is available under the [MIT License](LICENSE).

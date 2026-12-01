@@ -1,0 +1,111 @@
+{
+  "revision": "aeba3da6e2820d846959d8c571cdde8edacbfde6",
+  "asset": "/assets/index-D0MUbNfV.js",
+  "origin": "https://traceclean.yaopenghan01.workers.dev",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "time": "2026-12-01T08:36:25.240Z",
+  "anonymous": true,
+  "syntheticRequests": [
+    {
+      "status": 200,
+      "ray": "a630bdb1b9fa1ecc-SIN"
+    },
+    {
+      "status": 200,
+      "ray": "a630bdb889b61ecc-SIN"
+    },
+    {
+      "status": 200,
+      "ray": "a630bdd24f461ecc-SIN"
+    }
+  ],
+  "penguinRequests": [
+    {
+      "status": 200,
+      "ray": "a630c055fb461ecc-SIN"
+    },
+    {
+      "status": 502,
+      "ray": "a630c05e8ce21ecc-SIN"
+    },
+    {
+      "status": 200,
+      "ray": "a630c1685a201ecc-SIN"
+    },
+    {
+      "status": 200,
+      "ray": "a630c24d7fef1ecc-SIN"
+    },
+    {
+      "status": 200,
+      "ray": "a630c256dc421ecc-SIN"
+    },
+    {
+      "status": 200,
+      "ray": "a630c2667bfc1ecc-SIN"
+    }
+  ],
+  "attempts": [
+    {
+      "sample": "synthetic",
+      "attempt": 1,
+      "error": null,
+      "requests": [
+        {
+          "status": 200,
+          "ray": "a630bdb1b9fa1ecc-SIN"
+        },
+        {
+          "status": 200,
+          "ray": "a630bdb889b61ecc-SIN"
+        },
+        {
+          "status": 200,
+          "ray": "a630bdd24f461ecc-SIN"
+        }
+      ]
+    },
+    {
+      "sample": "penguins",
+      "attempt": 1,
+      "error": "Workers AI is unavailable (provider 3030). Your local data is preserved.",
+      "requests": [
+        {
+          "status": 200,
+          "ray": "a630c055fb461ecc-SIN"
+        },
+        {
+          "status": 502,
+          "ray": "a630c05e8ce21ecc-SIN"
+        }
+      ]
+    },
+    {
+      "sample": "penguins",
+      "attempt": 2,
+      "error": null,
+      "requests": [
+        {
+          "status": 200,
+          "ray": "a630c1685a201ecc-SIN"
+        },
+        {
+          "status": 200,
+          "ray": "a630c24d7fef1ecc-SIN"
+        },
+        {
+          "status": 200,
+          "ray": "a630c256dc421ecc-SIN"
+        },
+        {
+          "status": 200,
+          "ray": "a630c2667bfc1ecc-SIN"
+        }
+      ]
+    }
+  ],
+  "applyModelRequests": 0,
+  "replayModelRequests": 0,
+  "replayByteIdentical": true,
+  "source": "Real GLM calls. No intercepted responses."
+}

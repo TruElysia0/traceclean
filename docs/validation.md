@@ -1,5 +1,9 @@
 # TraceClean validation
 
+## Submission walkthrough, December 1 (UTC+8)
+
+The public workbench reported revision `aeba3da6e2820d846959d8c571cdde8edacbfde6` in a fresh Edge context with zero initial cookies. The initial capture attempt stopped when the second synthetic request returned HTTP 502 / provider 3030 (Ray `a630b8354ae4fe19-SIN`). The finished recording captured three successful live synthetic calls, a Penguins provider 3030 (Ray `a630c05e8ce21ecc-SIN`) and a successful Penguins retry with four HTTP 200 responses. The video shows the actual error and retry. Synthetic Apply and same-file Replay made zero additional model requests. The downloaded and replayed CSVs were byte-identical, and their audit details agreed on diffs, issues, derived provenance, duplicate groups, metrics and recipe. The three screenshots are from the same production capture. [Capture receipt and screenshots](media)
+
 ## Independent review corrections, December 1 (UTC+8)
 
 The independent reviewer reproduced two errors on `a904008`. A negated statement about milliseconds authorized a bare duration conversion. The final model message also described unmapped and missing cells incorrectly. The corrected application revision is `55c791ebdb8d66e33c1b54b003b8d15ffdf80366`. The earlier observations and downloads remain available in the [pre-review evidence snapshot](https://github.com/TruElysia0/traceclean/tree/a904008/docs/evidence).
