@@ -11,7 +11,7 @@ import { revision } from '../shared/build'
 
 const penguinHash = 'f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93'
 const penguinGoal =
-  'Convert body_mass_g from g to a new body_mass_kg column in kg. Keep every original measurement and flag missing observations. Use the declared missing tokens.'
+  'Append body_mass_kg by converting body_mass_g from g to kg. Preserve all original measurements and missing values. The dataset metadata already declares NA as missing.'
 
 function download(name: string, text: string, type = 'application/json') {
   const url = URL.createObjectURL(new Blob([text], { type })),
