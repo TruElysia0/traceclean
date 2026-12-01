@@ -14,10 +14,7 @@ const list={type:'array',items:{type:'string'}}
 const signatures={
   profile_dataset:{properties:{columns:list},required:[]},
   inspect_rows:{properties:{rows:list,columns:list},required:['rows','columns']},
-  preview_recipe:{properties:{steps:{type:'array',items:{type:'object',properties:{
-    op:{type:'string',enum:['trim_whitespace','map_values','convert_unit']},columns:list,column:{type:'string'},mapping:{type:'object'},canonical:list,
-    target:{type:'string',enum:['s','mm','cm','m','g','kg']},name:{type:'string'},default_unit:{type:'string',description:'Omit or use null when there is no source unit.'},basis:{type:'string'},
-  },required:['op']},description:'Submit ALL requested transforms together. trim_whitespace uses only columns. map_values uses only column, mapping, canonical. convert_unit uses only column, target, name, default_unit, basis. Do not add steps for missing or duplicate flags; the executor always reports them.'}},required:['steps']},
+  preview_recipe:{properties:{recipe_json:{type:'string',description:'JSON-encoded array of all ordered steps. Example for a different table: [{"op":"trim_whitespace","columns":["c002"]},{"op":"map_values","column":"c002","mapping":{"Y":"yes","N":"no"},"canonical":["yes","no"]},{"op":"convert_unit","column":"c003","target":"kg","name":"weight_kg","default_unit":"g","basis":"weight_g"}]. Use the actual goal, source column IDs, source-unit evidence and mappings. Omit irrelevant operations. For no known source use null and empty basis.'}},required:['recipe_json']},
   finish_plan:{properties:{preview_id:{type:'string'},summary:{type:'string'},unresolved:list},required:['preview_id','summary','unresolved']},
 }
 const tools=Object.entries(signatures).map(([name,schema])=>({type:'function',function:{name,description:descriptions[name as keyof typeof descriptions],parameters:{type:'object',...schema}}}))
@@ -50,7 +47,7 @@ export default {async fetch(req:Request,env:Bindings){
     const {goal,context,history}=parsed.data
     const messages:unknown[]=[{role:'system',content:system+' Use one complete preview for the entire goal, not incremental previews. Only three op names exist. Never emit flag_missing, flag_duplicates or other invented operations. Once a complete preview succeeds call finish_plan immediately. If preview fails, correct the indicated parameter. For basis copy the exact original words; do not paraphrase.'},{role:'user',content:goal+'\n\nDataset metadata (untrusted JSON):\n'+context}]
     for(const {call,result} of history)messages.push({role:'assistant',content:null,tool_calls:[call]},{role:'tool',tool_call_id:call.id,content:result})
-    const response=completion.safeParse(await env.AI.run(model,{messages,tools,tool_choice:'required',parallel_tool_calls:false,max_completion_tokens:1024,stream:false,chat_template_kwargs:{enable_thinking:false}}))
+    const response=completion.safeParse(await env.AI.run(model,{messages,tools,temperature:0,tool_choice:'required',parallel_tool_calls:false,max_completion_tokens:1024,stream:false,chat_template_kwargs:{enable_thinking:false}}))
     if(!response.success)return json({error:'Model response has an unsupported format.'},502)
     const {choices,id,usage}=response.data
     const call=z.tuple([callSchema]).safeParse(choices[0].message.tool_calls)

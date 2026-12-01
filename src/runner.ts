@@ -72,7 +72,7 @@ export async function analyze(d:Dataset,goal:string,missing:Recipe['missing'],si
           return {row:rowId(j),values:cols.map(i=>clip(d.rows[j][i])),issues:preview?.result.issues.filter(x=>x.row_id===id).slice(0,8).map(x=>x.type)??[]}})}
       }
       if(name==='preview_recipe'){
-        const {steps}=params[name].parse(args)
+        const {steps}=params[name].parse(typeof args.recipe_json==='string'?{steps:JSON.parse(args.recipe_json)}:args)
         validateBasis(d,goal,steps)
         const recipe:Recipe={version:1,sha256:d.sha256,columns:d.columns,missing,steps}
         const output=execute(d,recipe)
@@ -89,6 +89,7 @@ export async function analyze(d:Dataset,goal:string,missing:Recipe['missing'],si
       }
     }catch(cause){result={error:clip(cause instanceof Error?cause.message:'Invalid tool parameters.')}}
     entry.result=result;progress([...trace])
+    if(call.function.name==='preview_recipe' && !preview && previews===2)throw Error('Analysis incomplete after two invalid previews. Review the tool errors and refine the goal.')
     history.push({call,result:JSON.stringify(result)})
   }
   throw Error('Analysis incomplete after six requests. Review the trace and refine the goal.')
