@@ -1,0 +1,32 @@
+{
+  "error": "Workers AI is unavailable (provider 3030). Your local data is preserved.",
+  "requests": [
+    {
+      "status": 200,
+      "ray": "a6304f221b66db73-SIN"
+    },
+    {
+      "status": 200,
+      "ray": "a6304f4dcaecdb73-SIN"
+    },
+    {
+      "status": 200,
+      "ray": "a6304f60fccddb73-SIN"
+    },
+    {
+      "status": 200,
+      "ray": "a6304f6abb25db73-SIN"
+    },
+    {
+      "status": 502,
+      "ray": "a6304fad1966db73-SIN"
+    }
+  ],
+  "trace": [
+    "{\n  \"turn\": 1,\n  \"ms\": 6984,\n  \"tool\": \"preview_recipe\",\n  \"callId\": \"chatcmpl-tool-b7b12bf809f7d920\",\n  \"usage\": {\n    \"prompt_tokens\": 975,\n    \"completion_tokens\": 235,\n    \"total_tokens\": 1210\n  },\n  \"responseId\": \"chatcmpl-956b25c25a322d1e\",\n  \"args\": {\n    \"steps\": [\n      {\n        \"op\": \"trim_whitespace\",\n        \"columns\": [\n          \"c003\"\n        ]\n      },\n      {\n        \"op\": \"map_values\",\n        \"column\": \"c003\",\n        \"mapping\": {\n          \"1\": \"true\",\n          \"TRUE\": \"true\",\n          \"yes\": \"true\",\n          \"success\": \"true\"\n        },\n        \"canonical\": [\n          \"true\",\n          \"false\"\n        ]\n      },\n      {\n        \"op\": \"map_values\",\n        \"column\": \"c003\",\n        \"mapping\": {\n          \"0\": \"false\",\n          \"FALSE\": \"false\",\n          \"no\": \"false\",\n          \"failure\": \"false\"\n        },\n        \"canonical\": [\n          \"true\",\n          \"false\"\n        ]\n      },\n      {\n        \"op\": \"map_values\",\n        \"column\": \"c003\",\n        \"mapping\": {\n          \"true\": \"true\",\n          \"false\": \"false\"\n        },\n        \"canonical\": [\n          \"true\",\n          \"false\"\n        ]\n      },\n      {\n        \"op\": \"convert_unit\",\n        \"column\": \"c002\",\n        \"target\": \"s\",\n        \"name\": \"duration_s\",\n        \"default_unit\": \"ms\",\n        \"basis\": \"\\\"duration\\\" (explicit suffixes take priority)\"\n      },\n      {\n        \"op\": \"flag_missing_and_duplicates\"\n      }\n    ]\n  },\n  \"result\": {\n    \"error\": \"[\\n  {\\n    \\\"code\\\": \\\"invalid_union\\\",\\n    \\\"errors\\\": [],\\n    \\\"note\\\": \\\"No matching discriminator\\\",\\n    \\\"discriminator\\\": \\\"op\\\"…\"\n  }\n}",
+    "{\n  \"turn\": 2,\n  \"ms\": 3029,\n  \"tool\": \"finish_plan\",\n  \"callId\": \"chatcmpl-tool-8a84e5a0f852da7b\",\n  \"usage\": {\n    \"prompt_tokens\": 1428,\n    \"completion_tokens\": 101,\n    \"total_tokens\": 1529\n  },\n  \"responseId\": \"chatcmpl-86ccde9891cd5b77\",\n  \"args\": {\n    \"preview_id\": \"none\",\n    \"summary\": \"Cannot merge map_values into a single step due to batched discriminator error.\",\n    \"unresolved\": [\n      \"Merge successive map_value operations for column c003 (success): TRUE/1/yes/success → true; FALSE/0/no/failure → false. Keep true/false; flag other values. Use separate steps or omits 'canonical' in some operations.\"\n    ]\n  },\n  \"result\": {\n    \"error\": \"finish_plan must reference the latest valid preview_id.\"\n  }\n}",
+    "{\n  \"turn\": 3,\n  \"ms\": 1592,\n  \"tool\": \"preview_recipe\",\n  \"callId\": \"chatcmpl-tool-803eba1a8e130c94\",\n  \"usage\": {\n    \"prompt_tokens\": 1548,\n    \"completion_tokens\": 33,\n    \"total_tokens\": 1581\n  },\n  \"responseId\": \"chatcmpl-963b5b599e93afd8\",\n  \"args\": {\n    \"steps\": [\n      {\n        \"op\": \"trim_whitespace\",\n        \"columns\": [\n          \"c003\"\n        ]\n      }\n    ]\n  },\n  \"result\": {\n    \"preview_id\": \"p_fb5529c86b869c5a\",\n    \"metrics\": {\n      \"changed\": 3,\n      \"added\": 0,\n      \"derivedCells\": 0,\n      \"successful\": 0,\n      \"unfilled\": 0,\n      \"rawMissing\": 3,\n      \"normalizedMissing\": 3,\n      \"duplicateGroups\": 1,\n      \"duplicateRecords\": 2,\n      \"issueCounts\": {\n        \"missing\": 3\n      }\n    },\n    \"diffExamples\": [\n      {\n        \"row_id\": \"r000001\",\n        \"column_id\": \"c003\",\n        \"raw\": \" TRUE \",\n        \"final\": \"TRUE\",\n        \"operations\": [\n          \"op1\"\n        ]\n      },\n      {\n        \"row_id\": \"r000008\",\n        \"column_id\": \"c003\",\n        \"raw\": \" pending \",\n        \"final\": \"pending\",\n        \"operations\": [\n          \"op1\"\n        ]\n      },\n      {\n        \"row_id\": \"r000014\",\n        \"column_id\": \"c003\",\n        \"raw\": \" true \",\n        \"final\": \"true\",\n        \"operations\": [\n          \"op1\"\n        ]\n      }\n    ],\n    \"derivedExamples\": []\n  }\n}",
+    "{\n  \"turn\": 4,\n  \"ms\": 10618,\n  \"tool\": \"preview_recipe\",\n  \"callId\": \"chatcmpl-tool-98e791969ecfd1c5\",\n  \"usage\": {\n    \"prompt_tokens\": 1752,\n    \"completion_tokens\": 36,\n    \"total_tokens\": 1788\n  },\n  \"responseId\": \"chatcmpl-82dbb1469d1b6d2a\",\n  \"result\": {\n    \"error\": \"Two preview attempts have already been used.\"\n  }\n}",
+    "{\n  \"turn\": 5,\n  \"ms\": 21183,\n  \"error\": \"Workers AI is unavailable (provider 3030). Your local data is preserved.\",\n  \"usage\": null\n}"
+  ]
+}

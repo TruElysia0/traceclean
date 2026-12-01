@@ -1,0 +1,18 @@
+trial_id,duration,success,note,duration_s
+0001,1500 ms,true,baseline,1.5
+0002,1.5 s,false,"keep, comma",1.5
+0003,0.025 min,true,"two lines
+kept",1.5
+0004,2000,false,,2
+0005,1e3 ms,true,x,1
+0006,0 ms,false,x,0
+0007,,true,x,
+0008," 250 ms ",pending,x,0.25
+0009,2 h,true,x,
+0010,fast,false,x,
+0011,"1,000 ms",?,x,
+0012,NA,,x,
+0013,9007199254740993 ms,false,x,9007199254740.993
+0014,2.50 s,true,space,2.5
+0015,60000 ms,false,dup,60
+0015,60000 ms,false,dup,60

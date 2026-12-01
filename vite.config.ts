@@ -4,5 +4,5 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), cloudflare({remoteBindings:false})],
+  plugins: [react(), cloudflare({ remoteBindings: process.env.TRACECLEAN_REMOTE_AI === '1' })],
 })

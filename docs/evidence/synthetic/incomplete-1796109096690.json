@@ -1,0 +1,12 @@
+{
+  "error": "Workers AI is unavailable. Your local data is preserved.",
+  "requests": [
+    {
+      "status": 502,
+      "ray": "a630474fea5593ba-SIN"
+    }
+  ],
+  "trace": [
+    "{\n  \"turn\": 1,\n  \"ms\": 507,\n  \"error\": \"Workers AI is unavailable. Your local data is preserved.\",\n  \"usage\": null\n}"
+  ]
+}

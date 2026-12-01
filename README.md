@@ -1,13 +1,39 @@
 # TraceClean
 
-TraceClean checks CSV data in the browser. This first deployment verifies a two-turn Workers AI tool call using a small local sample. Open the page and select **Run model check**. Expand the receipt to inspect the requested tool, linked result and token usage.
+Describe how to clean a small experimental CSV, inspect each proposed change, apply it, and download the data and its provenance. [Open the public workbench](https://traceclean.yaopenghan01.workers.dev/)
 
-## Development
+## Try it
 
-Use Node 24 and npm. Run `npm ci`, then `npm run dev`. Run `npm run build` to type-check the app and Worker and produce deployable assets. An authorized Cloudflare Workers Free account with Workers AI is required for the live check. Deploy with `npm run deploy`.
+Choose **Synthetic experiment log**, **Palmer Penguins**, or a local file. Check the goal, then select **Analyze with AI**. Open the tool trace and recipe review. Inspect the final cell changes, derived values and unresolved issues. Select a record number to see its original fields. **Apply recipe** enables three downloads.
 
-The Worker serves `GET /api/health` and `POST /api/probe`. The first turn asks the model for a table profile. The browser counts rows and empty cells using Papa Parse, then sends the summary with the model's tool-call ID. A successful response requires the model to return the same counts. Both turns share a per-client limit of 12 requests per minute per Cloudflare location.
+| Download | Contents |
+| --- | --- |
+| Cleaned CSV | Original columns in order, followed by derived columns. Source record count and order are preserved. |
+| Audit JSON | Original file fingerprint, exact recipe, final differences, participating operations, unit evidence for each derived cell, unresolved issues, duplicate groups, model usage and tool receipts. |
+| Recipe JSON | Versioned operations, column identifiers, missing-token settings and the SHA-256 of the original file bytes. |
 
-## Third-party components
+For replay, reopen the original CSV and select **Load recipe JSON…**. Apply and replay both run in the browser. A changed file, even with different line endings, fails the fingerprint check. An additional spreadsheet-safe CSV is available when formula-prefix cells or headers occur. The audit records every escaped position. The standard export preserves the applied strings.
 
-The project uses the official Vite React TypeScript starter (create-vite 9.3.4) and the React Workers with Assets template from Cloudflare (create-cloudflare 2.75.2). Dependencies include React, Vite, TypeScript, Cloudflare's Vite plugin and Wrangler, Zod, Papa Parse and Decimal.js. Dependency versions are pinned in the npm lockfile. The application-specific UI and verification logic were developed during the sprint with Codex assistance.
+## Inputs and operations
+
+UTF-8 comma-separated CSV with headers, optional BOM, quoted commas, quotes and multiline fields. Maximum 2,000,000 bytes, 5,000 data records and 40 input columns. Empty or duplicate trimmed headers, malformed CSV, blank records and inconsistent widths stop import. Each original field remains a string, including identifiers with leading zeroes.
+
+Recipes can trim selected columns, map exact values to a declared canonical set, or append a derived unit column. Time converts from ms/s/min to s, length between mm/cm/m, and mass between g/kg. Decimal.js uses 40-digit precision. Inputs allow up to 30 significant digits and explicit exponents from −30 through 30. Explicit suffixes take priority. For bare values, name the source explicitly in the goal, e.g. `Bare duration is ms.`, or use a unit-bearing source header. Unknown units, invalid numerics and unmapped values remain visible. Empty strings are missing. Additional missing tokens are column-specific. Duplicate groups compare all raw fields and are retained.
+
+The synthetic fixture contains 16 deliberately constructed anomaly cases. Palmer Penguins contains 344 curated scientific observations by the Palmer Station LTER team. Its fixed CC0 copy declares NA in four measurement fields and sex. [Sample authors, upstream revision and fingerprints](public/samples/SOURCES.md)
+
+## Architecture and privacy
+
+One browser-driven agent uses four tools: `profile_dataset`, `inspect_rows`, `preview_recipe`, and `finish_plan`. The Cloudflare Worker fixes the model, system prompt and tool definitions. It calls Workers AI once per `POST /api/agent/step`. Assistant tool calls are paired with their local results using the original call IDs. A finish call must reference a validated preview. The browser uses the same deterministic executor for preview, apply and replay.
+
+Analyze sends the goal, column metadata, statistics and limited sample values. The full file, diff and results stay in browser memory. Refresh clears the workbench. Runs allow up to six requests including one transient network retry, two previews and eight operations per recipe. Cancel ends client processing. Each request has a 60-second timeout. Free Workers AI quotas and an approximate per-IP, per-location rate limit of 12 requests per minute can limit live analysis. An imported recipe works without model quota.
+
+## Development and deployment
+
+Use Node 24 and npm 11. Run `npm ci`, `npm test`, `npm run lint`, `npm run build`, or `npm run dev`. Local dev starts without acquiring a remote AI session. For opt-in real local inference with an authorized free account, set `TRACECLEAN_REMOTE_AI=1` before starting Vite. The deployed Worker uses AI and MODEL_LIMIT bindings and serves the Vite static assets. Workers Builds deploys main from the connected GitHub repository. With an authorized account, `npm run deploy` builds and deploys.
+
+The production model is `@cf/zai-org/glm-4.7-flash`. Only API routes use Worker-first routing. The app uses the provider's free default domain. See the [observed validation results](docs/validation.md).
+
+## Third-party and AI disclosure
+
+Created during the Zyrelyx sprint with Codex assistance. The foundation uses the official create-vite React TypeScript starter (9.3.4) and Cloudflare React Workers with Assets template (create-cloudflare 2.75.2). React/Vite/TypeScript render and type-check the workbench. Papa Parse handles CSV, Decimal.js performs decimal conversions, Zod validates contracts, and Vitest checks deterministic behavior. Upstream packages retain their licenses and versions in the lockfile. Workers AI selects tools and proposes plans at runtime. Browser code computes and records the results.

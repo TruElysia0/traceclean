@@ -1,5 +1,15 @@
 # Phase 0 verification
 
+## Phase 1 and 2 implementation checks
+
+On December 1, the deterministic synthetic golden matched all 16 expected duration and success values, 15 final changed source cells, 11 generated values, five unfilled derived cells, three original missing cells and one raw duplicate group with two members. The large duration converted to `9007199254740.993` seconds. Tests independently cover immutable raw records, identical preview/apply/reimported-recipe results, a mismatched original hash, quoted multiline UTF-8, leading zeros, negative values, safe export positions, malformed headers/widths and input limits. Run `npm test`.
+
+The first anonymous production agent request failed with HTTP 502. Subsequent attempts showed GLM generating unsupported operations, invalid mappings or insufficient source-unit evidence. One provider schema returned error 3030. The browser rejected incomplete runs. The [synthetic evidence folder](evidence/synthetic) preserves the initial failed attempts. The Worker now supplies compact tool signatures and the browser validates the ordered recipe.
+
+At commit `74d1c39` a fresh Edge context loaded the fixed synthetic input from the public site, ran the live model, applied the preview and downloaded all three files. Three model requests returned HTTP 200, with Ray IDs `a6305eb87c3a7373-SIN`, `a6305ec31dba7373-SIN`, and `a6305ee0cbf77373-SIN`. The calls were profile_dataset (1,082 tokens), preview_recipe (1,789), and finish_plan (2,435). The result met the independent golden counts. Apply added zero model requests.
+
+The pinned upstream Penguins file has 344 data records, 333 complete records, and 19 missing fields when the documented NA tokens are counted. The source, license, revision and input SHA-256 for both samples are in [sample provenance](../public/samples/SOURCES.md).
+
 All dates below use Beijing time (UTC+8).
 
 ## Sprint and accounts

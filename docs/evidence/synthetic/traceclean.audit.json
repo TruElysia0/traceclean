@@ -1,0 +1,978 @@
+{
+  "appVersion": "1.0",
+  "engineVersion": 1,
+  "input": {
+    "filename": "synthetic.csv",
+    "bytes": 392,
+    "sha256": "2e542fdec88dc1120f45e87ca74683fbbdad3d3881bc7bdddc761723f6c6b73b",
+    "rows": 16,
+    "columns": 4,
+    "source": "Synthetic experiment log"
+  },
+  "recipe": {
+    "version": 1,
+    "sha256": "2e542fdec88dc1120f45e87ca74683fbbdad3d3881bc7bdddc761723f6c6b73b",
+    "columns": [
+      {
+        "id": "c001",
+        "name": "trial_id"
+      },
+      {
+        "id": "c002",
+        "name": "duration"
+      },
+      {
+        "id": "c003",
+        "name": "success"
+      },
+      {
+        "id": "c004",
+        "name": "note"
+      }
+    ],
+    "missing": {},
+    "steps": [
+      {
+        "op": "trim_whitespace",
+        "columns": [
+          "c003",
+          "c004"
+        ]
+      },
+      {
+        "op": "map_values",
+        "column": "c003",
+        "mapping": {
+          "0": "false",
+          "1": "true",
+          "TRUE": "true",
+          "yes": "true",
+          "success": "true",
+          "FALSE": "false",
+          "no": "false",
+          "failure": "false"
+        },
+        "canonical": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "op": "convert_unit",
+        "column": "c002",
+        "target": "s",
+        "name": "duration_s",
+        "default_unit": "ms",
+        "basis": "Bare duration is ms"
+      }
+    ]
+  },
+  "execution": {
+    "id": "5ed4640b-8576-48a5-b977-e71224329494",
+    "started": "2026-12-01T07:27:34.625Z",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "goal": "Trim whitespace from both columns: success and note. In success, use this exact mapping: {\"TRUE\":\"true\",\"1\":\"true\",\"yes\":\"true\",\"success\":\"true\",\"FALSE\":\"false\",\"0\":\"false\",\"no\":\"false\",\"failure\":\"false\"}. The canonical values are true and false. Preserve other values as unknown. Append duration_s in seconds. Bare duration is ms. Prefer explicit suffixes. Report missing fields and exact duplicates.",
+    "trace": [
+      {
+        "turn": 1,
+        "ms": 1684,
+        "tool": "profile_dataset",
+        "callId": "chatcmpl-tool-b1bf3a848185bd1e",
+        "usage": {
+          "prompt_tokens": 1054,
+          "completion_tokens": 28,
+          "total_tokens": 1082
+        },
+        "responseId": "chatcmpl-a0a8c349a9cd3632",
+        "args": {
+          "columns": [
+            "c001",
+            "c002",
+            "c003",
+            "c004"
+          ]
+        },
+        "result": {
+          "rows": 16,
+          "columns": 4,
+          "duplicateGroups": 1,
+          "duplicateExamples": [
+            [
+              "r000015",
+              "r000016"
+            ]
+          ],
+          "fields": [
+            {
+              "id": "c001",
+              "name": "trial_id",
+              "missing": 0,
+              "units": [],
+              "common": [
+                [
+                  "0015",
+                  2
+                ],
+                [
+                  "0001",
+                  1
+                ],
+                [
+                  "0002",
+                  1
+                ],
+                [
+                  "0003",
+                  1
+                ],
+                [
+                  "0004",
+                  1
+                ],
+                [
+                  "0005",
+                  1
+                ],
+                [
+                  "0006",
+                  1
+                ],
+                [
+                  "0007",
+                  1
+                ]
+              ],
+              "samples": [
+                {
+                  "row": "r000001",
+                  "value": "0001"
+                },
+                {
+                  "row": "r000002",
+                  "value": "0002"
+                },
+                {
+                  "row": "r000003",
+                  "value": "0003"
+                }
+              ]
+            },
+            {
+              "id": "c002",
+              "name": "duration",
+              "missing": 1,
+              "units": [
+                "ms",
+                "s",
+                "min"
+              ],
+              "common": [
+                [
+                  "60000 ms",
+                  2
+                ],
+                [
+                  "1500 ms",
+                  1
+                ],
+                [
+                  "1.5 s",
+                  1
+                ],
+                [
+                  "0.025 min",
+                  1
+                ],
+                [
+                  "2000",
+                  1
+                ],
+                [
+                  "1e3 ms",
+                  1
+                ],
+                [
+                  "0 ms",
+                  1
+                ],
+                [
+                  "",
+                  1
+                ]
+              ],
+              "samples": [
+                {
+                  "row": "r000001",
+                  "value": "1500 ms"
+                },
+                {
+                  "row": "r000002",
+                  "value": "1.5 s"
+                },
+                {
+                  "row": "r000003",
+                  "value": "0.025 min"
+                }
+              ]
+            },
+            {
+              "id": "c003",
+              "name": "success",
+              "missing": 1,
+              "units": [],
+              "common": [
+                [
+                  "FALSE",
+                  2
+                ],
+                [
+                  "failure",
+                  2
+                ],
+                [
+                  " TRUE ",
+                  1
+                ],
+                [
+                  "yes",
+                  1
+                ],
+                [
+                  "0",
+                  1
+                ],
+                [
+                  "success",
+                  1
+                ],
+                [
+                  "false",
+                  1
+                ],
+                [
+                  "1",
+                  1
+                ]
+              ],
+              "samples": [
+                {
+                  "row": "r000001",
+                  "value": " TRUE "
+                },
+                {
+                  "row": "r000002",
+                  "value": "FALSE"
+                },
+                {
+                  "row": "r000003",
+                  "value": "yes"
+                }
+              ]
+            },
+            {
+              "id": "c004",
+              "name": "note",
+              "missing": 1,
+              "units": [],
+              "common": [
+                [
+                  "x",
+                  9
+                ],
+                [
+                  "dup",
+                  2
+                ],
+                [
+                  " baseline ",
+                  1
+                ],
+                [
+                  "keep, comma",
+                  1
+                ],
+                [
+                  "two lines\nkept",
+                  1
+                ],
+                [
+                  "",
+                  1
+                ],
+                [
+                  " space ",
+                  1
+                ]
+              ],
+              "samples": [
+                {
+                  "row": "r000001",
+                  "value": " baseline "
+                },
+                {
+                  "row": "r000002",
+                  "value": "keep, comma"
+                },
+                {
+                  "row": "r000003",
+                  "value": "two lines\nkept"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "turn": 2,
+        "ms": 4739,
+        "tool": "preview_recipe",
+        "callId": "chatcmpl-tool-853b1433e4cb967d",
+        "usage": {
+          "prompt_tokens": 1554,
+          "completion_tokens": 235,
+          "total_tokens": 1789
+        },
+        "responseId": "chatcmpl-a39b160ba5fa7f36",
+        "args": {
+          "recipe_json": "[{\"op\":\"trim_whitespace\",\"columns\":[\"c003\",\"c004\"]},{\"op\":\"map_values\",\"column\":\"c003\",\"mapping\":{\"TRUE\":\"true\",\"1\":\"true\",\"yes\":\"true\",\"success\":\"true\",\"FALSE\":\"false\",\"0\":\"false\",\"no\":\"false\",\"failure\":\"false\"},\"canonical\":[\"true\",\"false\"]},{\"op\":\"convert_unit\",\"column\":\"c002\",\"target\":\"s\",\"name\":\"duration_s\",\"default_unit\":\"ms\",\"basis\":\"duration\"}]"
+        },
+        "result": {
+          "preview_id": "p_d6a54006b56bc15b",
+          "metrics": {
+            "changed": 15,
+            "added": 1,
+            "derivedCells": 16,
+            "successful": 11,
+            "unfilled": 5,
+            "rawMissing": 3,
+            "normalizedMissing": 3,
+            "duplicateGroups": 1,
+            "duplicateRecords": 2,
+            "issueCounts": {
+              "unmapped": 2,
+              "unsupported_unit": 1,
+              "invalid_number": 3,
+              "missing": 3
+            }
+          },
+          "diffExamples": [
+            {
+              "row_id": "r000001",
+              "column_id": "c003",
+              "raw": " TRUE ",
+              "final": "true",
+              "operations": [
+                "op1",
+                "op2"
+              ]
+            },
+            {
+              "row_id": "r000001",
+              "column_id": "c004",
+              "raw": " baseline ",
+              "final": "baseline",
+              "operations": [
+                "op1"
+              ]
+            },
+            {
+              "row_id": "r000002",
+              "column_id": "c003",
+              "raw": "FALSE",
+              "final": "false",
+              "operations": [
+                "op2"
+              ]
+            },
+            {
+              "row_id": "r000003",
+              "column_id": "c003",
+              "raw": "yes",
+              "final": "true",
+              "operations": [
+                "op2"
+              ]
+            },
+            {
+              "row_id": "r000004",
+              "column_id": "c003",
+              "raw": "0",
+              "final": "false",
+              "operations": [
+                "op2"
+              ]
+            },
+            {
+              "row_id": "r000005",
+              "column_id": "c003",
+              "raw": "success",
+              "final": "true",
+              "operations": [
+                "op2"
+              ]
+            },
+            {
+              "row_id": "r000007",
+              "column_id": "c003",
+              "raw": "1",
+              "final": "true",
+              "operations": [
+                "op2"
+              ]
+            },
+            {
+              "row_id": "r000008",
+              "column_id": "c003",
+              "raw": " pending ",
+              "final": "pending",
+              "operations": [
+                "op1"
+              ]
+            },
+            {
+              "row_id": "r000009",
+              "column_id": "c003",
+              "raw": "TRUE",
+              "final": "true",
+              "operations": [
+                "op2"
+              ]
+            },
+            {
+              "row_id": "r000010",
+              "column_id": "c003",
+              "raw": "FALSE",
+              "final": "false",
+              "operations": [
+                "op2"
+              ]
+            },
+            {
+              "row_id": "r000013",
+              "column_id": "c003",
+              "raw": "no",
+              "final": "false",
+              "operations": [
+                "op2"
+              ]
+            },
+            {
+              "row_id": "r000014",
+              "column_id": "c003",
+              "raw": " true ",
+              "final": "true",
+              "operations": [
+                "op1"
+              ]
+            },
+            {
+              "row_id": "r000014",
+              "column_id": "c004",
+              "raw": " space ",
+              "final": "space",
+              "operations": [
+                "op1"
+              ]
+            },
+            {
+              "row_id": "r000015",
+              "column_id": "c003",
+              "raw": "failure",
+              "final": "false",
+              "operations": [
+                "op2"
+              ]
+            },
+            {
+              "row_id": "r000016",
+              "column_id": "c003",
+              "raw": "failure",
+              "final": "false",
+              "operations": [
+                "op2"
+              ]
+            }
+          ],
+          "derivedExamples": [
+            {
+              "row_id": "r000001",
+              "input": "1500 ms",
+              "value": "1.5",
+              "status": "success"
+            },
+            {
+              "row_id": "r000002",
+              "input": "1.5 s",
+              "value": "1.5",
+              "status": "success"
+            },
+            {
+              "row_id": "r000003",
+              "input": "0.025 min",
+              "value": "1.5",
+              "status": "success"
+            }
+          ]
+        }
+      },
+      {
+        "turn": 3,
+        "ms": 3263,
+        "tool": "finish_plan",
+        "callId": "chatcmpl-tool-9c7fe22a5c18b15a",
+        "usage": {
+          "prompt_tokens": 2275,
+          "completion_tokens": 160,
+          "total_tokens": 2435
+        },
+        "responseId": "chatcmpl-85a0edf89fe39cc8",
+        "args": {
+          "preview_id": "p_d6a54006b56bc15b",
+          "summary": "Trimmed whitespace from success (c003) and note (c004). Mapped success values to true/false per the specified mapping; other values preserved as unknown. Converted duration (c002) to seconds, deriving duration_s. Found 3 missing values, 2 duplicate records (r000015, r000016), 2 unmapped values, 1 unsupported unit, and 3 invalid numbers.",
+          "unresolved": [
+            "3 missing values in duration (c002), 2 duplicate records (r000015, r000016), 2 unmapped success values, 1 unsupported unit, 3 invalid numbers"
+          ]
+        },
+        "result": {
+          "confirmedPreview": "p_d6a54006b56bc15b"
+        }
+      }
+    ],
+    "summary": "Trimmed whitespace from success (c003) and note (c004). Mapped success values to true/false per the specified mapping; other values preserved as unknown. Converted duration (c002) to seconds, deriving duration_s. Found 3 missing values, 2 duplicate records (r000015, r000016), 2 unmapped values, 1 unsupported unit, and 3 invalid numbers.",
+    "unresolved": [
+      "3 missing values in duration (c002), 2 duplicate records (r000015, r000016), 2 unmapped success values, 1 unsupported unit, 3 invalid numbers"
+    ],
+    "preview_id": "p_d6a54006b56bc15b"
+  },
+  "headers": [
+    "trial_id",
+    "duration",
+    "success",
+    "note",
+    "duration_s"
+  ],
+  "diffs": [
+    {
+      "row_id": "r000001",
+      "column_id": "c003",
+      "raw": " TRUE ",
+      "final": "true",
+      "operations": [
+        "op1",
+        "op2"
+      ]
+    },
+    {
+      "row_id": "r000001",
+      "column_id": "c004",
+      "raw": " baseline ",
+      "final": "baseline",
+      "operations": [
+        "op1"
+      ]
+    },
+    {
+      "row_id": "r000002",
+      "column_id": "c003",
+      "raw": "FALSE",
+      "final": "false",
+      "operations": [
+        "op2"
+      ]
+    },
+    {
+      "row_id": "r000003",
+      "column_id": "c003",
+      "raw": "yes",
+      "final": "true",
+      "operations": [
+        "op2"
+      ]
+    },
+    {
+      "row_id": "r000004",
+      "column_id": "c003",
+      "raw": "0",
+      "final": "false",
+      "operations": [
+        "op2"
+      ]
+    },
+    {
+      "row_id": "r000005",
+      "column_id": "c003",
+      "raw": "success",
+      "final": "true",
+      "operations": [
+        "op2"
+      ]
+    },
+    {
+      "row_id": "r000007",
+      "column_id": "c003",
+      "raw": "1",
+      "final": "true",
+      "operations": [
+        "op2"
+      ]
+    },
+    {
+      "row_id": "r000008",
+      "column_id": "c003",
+      "raw": " pending ",
+      "final": "pending",
+      "operations": [
+        "op1"
+      ]
+    },
+    {
+      "row_id": "r000009",
+      "column_id": "c003",
+      "raw": "TRUE",
+      "final": "true",
+      "operations": [
+        "op2"
+      ]
+    },
+    {
+      "row_id": "r000010",
+      "column_id": "c003",
+      "raw": "FALSE",
+      "final": "false",
+      "operations": [
+        "op2"
+      ]
+    },
+    {
+      "row_id": "r000013",
+      "column_id": "c003",
+      "raw": "no",
+      "final": "false",
+      "operations": [
+        "op2"
+      ]
+    },
+    {
+      "row_id": "r000014",
+      "column_id": "c003",
+      "raw": " true ",
+      "final": "true",
+      "operations": [
+        "op1"
+      ]
+    },
+    {
+      "row_id": "r000014",
+      "column_id": "c004",
+      "raw": " space ",
+      "final": "space",
+      "operations": [
+        "op1"
+      ]
+    },
+    {
+      "row_id": "r000015",
+      "column_id": "c003",
+      "raw": "failure",
+      "final": "false",
+      "operations": [
+        "op2"
+      ]
+    },
+    {
+      "row_id": "r000016",
+      "column_id": "c003",
+      "raw": "failure",
+      "final": "false",
+      "operations": [
+        "op2"
+      ]
+    }
+  ],
+  "derived": [
+    {
+      "row_id": "r000001",
+      "column_id": "d1",
+      "source_id": "c002",
+      "raw": "1500 ms",
+      "input": "1500 ms",
+      "unit": "ms",
+      "basis": "explicit suffix",
+      "result": "1.5",
+      "status": "success",
+      "operation": "op3"
+    },
+    {
+      "row_id": "r000002",
+      "column_id": "d1",
+      "source_id": "c002",
+      "raw": "1.5 s",
+      "input": "1.5 s",
+      "unit": "s",
+      "basis": "explicit suffix",
+      "result": "1.5",
+      "status": "success",
+      "operation": "op3"
+    },
+    {
+      "row_id": "r000003",
+      "column_id": "d1",
+      "source_id": "c002",
+      "raw": "0.025 min",
+      "input": "0.025 min",
+      "unit": "min",
+      "basis": "explicit suffix",
+      "result": "1.5",
+      "status": "success",
+      "operation": "op3"
+    },
+    {
+      "row_id": "r000004",
+      "column_id": "d1",
+      "source_id": "c002",
+      "raw": "2000",
+      "input": "2000",
+      "unit": "ms",
+      "basis": "Bare duration is ms",
+      "result": "2",
+      "status": "success",
+      "operation": "op3"
+    },
+    {
+      "row_id": "r000005",
+      "column_id": "d1",
+      "source_id": "c002",
+      "raw": "1e3 ms",
+      "input": "1e3 ms",
+      "unit": "ms",
+      "basis": "explicit suffix",
+      "result": "1",
+      "status": "success",
+      "operation": "op3"
+    },
+    {
+      "row_id": "r000006",
+      "column_id": "d1",
+      "source_id": "c002",
+      "raw": "0 ms",
+      "input": "0 ms",
+      "unit": "ms",
+      "basis": "explicit suffix",
+      "result": "0",
+      "status": "success",
+      "operation": "op3"
+    },
+    {
+      "row_id": "r000007",
+      "column_id": "d1",
+      "source_id": "c002",
+      "raw": "",
+      "input": "",
+      "unit": null,
+      "basis": null,
+      "result": "",
+      "status": "missing",
+      "operation": "op3"
+    },
+    {
+      "row_id": "r000008",
+      "column_id": "d1",
+      "source_id": "c002",
+      "raw": " 250 ms ",
+      "input": " 250 ms ",
+      "unit": "ms",
+      "basis": "explicit suffix",
+      "result": "0.25",
+      "status": "success",
+      "operation": "op3"
+    },
+    {
+      "row_id": "r000009",
+      "column_id": "d1",
+      "source_id": "c002",
+      "raw": "2 h",
+      "input": "2 h",
+      "unit": "h",
+      "basis": null,
+      "result": "",
+      "status": "unsupported_unit",
+      "operation": "op3"
+    },
+    {
+      "row_id": "r000010",
+      "column_id": "d1",
+      "source_id": "c002",
+      "raw": "fast",
+      "input": "fast",
+      "unit": null,
+      "basis": null,
+      "result": "",
+      "status": "invalid_number",
+      "operation": "op3"
+    },
+    {
+      "row_id": "r000011",
+      "column_id": "d1",
+      "source_id": "c002",
+      "raw": "1,000 ms",
+      "input": "1,000 ms",
+      "unit": null,
+      "basis": null,
+      "result": "",
+      "status": "invalid_number",
+      "operation": "op3"
+    },
+    {
+      "row_id": "r000012",
+      "column_id": "d1",
+      "source_id": "c002",
+      "raw": "NA",
+      "input": "NA",
+      "unit": null,
+      "basis": null,
+      "result": "",
+      "status": "invalid_number",
+      "operation": "op3"
+    },
+    {
+      "row_id": "r000013",
+      "column_id": "d1",
+      "source_id": "c002",
+      "raw": "9007199254740993 ms",
+      "input": "9007199254740993 ms",
+      "unit": "ms",
+      "basis": "explicit suffix",
+      "result": "9007199254740.993",
+      "status": "success",
+      "operation": "op3"
+    },
+    {
+      "row_id": "r000014",
+      "column_id": "d1",
+      "source_id": "c002",
+      "raw": "2.50 s",
+      "input": "2.50 s",
+      "unit": "s",
+      "basis": "explicit suffix",
+      "result": "2.5",
+      "status": "success",
+      "operation": "op3"
+    },
+    {
+      "row_id": "r000015",
+      "column_id": "d1",
+      "source_id": "c002",
+      "raw": "60000 ms",
+      "input": "60000 ms",
+      "unit": "ms",
+      "basis": "explicit suffix",
+      "result": "60",
+      "status": "success",
+      "operation": "op3"
+    },
+    {
+      "row_id": "r000016",
+      "column_id": "d1",
+      "source_id": "c002",
+      "raw": "60000 ms",
+      "input": "60000 ms",
+      "unit": "ms",
+      "basis": "explicit suffix",
+      "result": "60",
+      "status": "success",
+      "operation": "op3"
+    }
+  ],
+  "issues": [
+    {
+      "type": "unmapped",
+      "row_id": "r000008",
+      "column_id": "c003",
+      "raw": " pending ",
+      "reason": "Unmapped value \"pending\""
+    },
+    {
+      "type": "unmapped",
+      "row_id": "r000011",
+      "column_id": "c003",
+      "raw": "?",
+      "reason": "Unmapped value \"?\""
+    },
+    {
+      "type": "unsupported_unit",
+      "row_id": "r000009",
+      "column_id": "c002",
+      "raw": "2 h",
+      "reason": "Cannot convert \"2 h\" to s"
+    },
+    {
+      "type": "invalid_number",
+      "row_id": "r000010",
+      "column_id": "c002",
+      "raw": "fast",
+      "reason": "Cannot convert \"fast\" to s"
+    },
+    {
+      "type": "invalid_number",
+      "row_id": "r000011",
+      "column_id": "c002",
+      "raw": "1,000 ms",
+      "reason": "Cannot convert \"1,000 ms\" to s"
+    },
+    {
+      "type": "invalid_number",
+      "row_id": "r000012",
+      "column_id": "c002",
+      "raw": "NA",
+      "reason": "Cannot convert \"NA\" to s"
+    },
+    {
+      "type": "missing",
+      "row_id": "r000004",
+      "column_id": "c004",
+      "raw": "",
+      "reason": "Matches declared missing token"
+    },
+    {
+      "type": "missing",
+      "row_id": "r000007",
+      "column_id": "c002",
+      "raw": "",
+      "reason": "Matches declared missing token"
+    },
+    {
+      "type": "missing",
+      "row_id": "r000012",
+      "column_id": "c003",
+      "raw": "",
+      "reason": "Matches declared missing token"
+    }
+  ],
+  "duplicates": [
+    [
+      "r000015",
+      "r000016"
+    ]
+  ],
+  "export": {
+    "escapeRule": "Prefix = + - @ TAB CR with an apostrophe in spreadsheet-safe CSV only.",
+    "escaped": []
+  },
+  "metrics": {
+    "changed": 15,
+    "added": 1,
+    "derivedCells": 16,
+    "successful": 11,
+    "unfilled": 5,
+    "rawMissing": 3,
+    "normalizedMissing": 3,
+    "duplicateGroups": 1,
+    "duplicateRecords": 2,
+    "issueCounts": {
+      "unmapped": 2,
+      "unsupported_unit": 1,
+      "invalid_number": 3,
+      "missing": 3
+    }
+  }
+}

@@ -1,0 +1,2 @@
+public/samples/*.csv -text
+docs/evidence/**/*.csv -text

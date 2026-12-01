@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "sha256": "2e542fdec88dc1120f45e87ca74683fbbdad3d3881bc7bdddc761723f6c6b73b",
+  "columns": [
+    {
+      "id": "c001",
+      "name": "trial_id"
+    },
+    {
+      "id": "c002",
+      "name": "duration"
+    },
+    {
+      "id": "c003",
+      "name": "success"
+    },
+    {
+      "id": "c004",
+      "name": "note"
+    }
+  ],
+  "missing": {},
+  "steps": [
+    {
+      "op": "trim_whitespace",
+      "columns": [
+        "c003",
+        "c004"
+      ]
+    },
+    {
+      "op": "map_values",
+      "column": "c003",
+      "mapping": {
+        "0": "false",
+        "1": "true",
+        "TRUE": "true",
+        "yes": "true",
+        "success": "true",
+        "FALSE": "false",
+        "no": "false",
+        "failure": "false"
+      },
+      "canonical": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "op": "convert_unit",
+      "column": "c002",
+      "target": "s",
+      "name": "duration_s",
+      "default_unit": "ms",
+      "basis": "Bare duration is ms"
+    }
+  ]
+}
