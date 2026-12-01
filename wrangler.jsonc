@@ -1,0 +1,12 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "traceclean",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": true,
+	"assets": { "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+	"ai": { "binding": "AI" },
+	"ratelimits": [
+		{ "name": "MODEL_LIMIT", "namespace_id": "26120101", "simple": { "limit": 12, "period": 60 } }
+	]
+}
