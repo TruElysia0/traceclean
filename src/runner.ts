@@ -2,8 +2,9 @@ import {callSchema,model,params} from '../shared/contracts'
 import type {History,Recipe,Step} from '../shared/contracts'
 import {clip,execute,hash,profile,rowId} from './data'
 import type {Dataset,Result} from './data'
+import {z} from 'zod'
 
-export const syntheticGoal='Trim success and note. Map TRUE, 1, yes, success to true and FALSE, 0, no, failure to false. Keep true and false; preserve and flag other values. Convert duration to duration_s in seconds. Bare duration is ms; explicit suffixes take priority. Keep all rows, mark missing fields and exact duplicates.'
+export const syntheticGoal='Trim whitespace from both columns: success and note. In success, use this exact mapping: {"TRUE":"true","1":"true","yes":"true","success":"true","FALSE":"false","0":"false","no":"false","failure":"false"}. The canonical values are true and false. Preserve other values as unknown. Append duration_s in seconds. Bare duration is ms. Prefer explicit suffixes. Report missing fields and exact duplicates.'
 export type Entry={turn:number,ms:number,tool?:string,callId?:string,args?:unknown,result?:unknown,error?:string,responseId?:string,usage?:{prompt_tokens?:number,completion_tokens?:number,total_tokens?:number}|null}
 export type Preview={id:string,recipe:Recipe,result:Result}
 export type Run={id:string,model:string,started:string,goal:string,trace:Entry[],preview:Preview,summary:string,unresolved:string[]}
@@ -31,8 +32,14 @@ function validateBasis(d:Dataset,goal:string,steps:Step[]){
     const name=d.columns.find(c=>c.id===s.column)?.name
     const evidence=s.basis.trim()
     const unit=new RegExp('(?:^|[^a-zA-Z])'+s.default_unit+'(?:$|[^a-zA-Z])','i')
-    if(!evidence || (evidence!==name && !goal.includes(evidence)) || !unit.test(evidence))
-      throw Error('Source unit needs an exact quote of the source header or goal that states '+s.default_unit+'. Otherwise use null.')
+    if(name && name===evidence && unit.test(name))continue
+    const sentences=goal.split(/[.;。；\n]/).map(x=>x.trim()).filter(Boolean)
+    const source=sentences.find(x=>name && x.toLowerCase().includes(name.toLowerCase()) && unit.test(x) &&
+      /\bbare\b|\bdefault\b|\bsource\b|\bfrom\b|源单位|无后缀|默认|裸数/i.test(x))
+    if(source){s.basis=source;continue}
+    if(name && new RegExp('(?:_|\\(|\\[)'+s.default_unit+'(?:$|\\)|\\])','i').test(name)){s.basis=name;continue}
+    if(!evidence || !goal.includes(evidence) || !unit.test(evidence) || !/\bsource\b|\bbare\b|\bdefault\b|\bfrom\b|源单位|默认|无后缀/i.test(evidence))
+      throw Error('No explicit source-unit evidence for '+s.default_unit+'. Use default_unit:null and basis:"" for bare values.')
   }
 }
 export async function analyze(d:Dataset,goal:string,missing:Recipe['missing'],signal:AbortSignal,progress:(trace:Entry[])=>void):Promise<Run>{
@@ -72,7 +79,8 @@ export async function analyze(d:Dataset,goal:string,missing:Recipe['missing'],si
           return {row:rowId(j),values:cols.map(i=>clip(d.rows[j][i])),issues:preview?.result.issues.filter(x=>x.row_id===id).slice(0,8).map(x=>x.type)??[]}})}
       }
       if(name==='preview_recipe'){
-        const {steps}=params[name].parse(typeof args.recipe_json==='string'?{steps:JSON.parse(args.recipe_json)}:args)
+        const wire=z.strictObject({recipe_json:z.string().max(12000)}).parse(args)
+        const {steps}=params[name].parse({steps:JSON.parse(wire.recipe_json)})
         validateBasis(d,goal,steps)
         const recipe:Recipe={version:1,sha256:d.sha256,columns:d.columns,missing,steps}
         const output=execute(d,recipe)
@@ -87,7 +95,10 @@ export async function analyze(d:Dataset,goal:string,missing:Recipe['missing'],si
         entry.result={confirmedPreview:preview.id};progress([...trace])
         return {id,model,started,goal,trace,preview,summary:p.summary,unresolved:p.unresolved}
       }
-    }catch(cause){result={error:clip(cause instanceof Error?cause.message:'Invalid tool parameters.')}}
+    }catch(cause){
+      const message=cause instanceof z.ZodError?cause.issues.slice(0,4).map(i=>i.path.join('.')+' '+i.message).join(' | '):cause instanceof Error?cause.message:'Invalid tool parameters.'
+      result={error:message.slice(0,550)}
+    }
     entry.result=result;progress([...trace])
     if(call.function.name==='preview_recipe' && !preview && previews===2)throw Error('Analysis incomplete after two invalid previews. Review the tool errors and refine the goal.')
     history.push({call,result:JSON.stringify(result)})
