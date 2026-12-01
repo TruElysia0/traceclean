@@ -1,4 +1,5 @@
 import Papa from 'papaparse'
+import { validSavedBasis } from './unit-evidence'
 import { Decimal } from 'decimal.js'
 import { recipeSchema } from '../shared/contracts'
 import type { Recipe, Step } from '../shared/contracts'
@@ -192,6 +193,10 @@ export function execute(d: Dataset, input: Recipe) {
     )
       throw Error('Each mapping target must be canonical.')
     if (step.op === 'convert_unit') {
+      if (!validSavedBasis(d.columns[index(step.column)], step))
+        throw Error(
+          'Recipe default unit has no matching affirmative source declaration. Analyze the original again or use explicit suffixes only.',
+        )
       if (!step.name.trim() || headers.some((h) => h.trim() === step.name.trim()))
         throw Error('Derived header is empty or conflicts with ' + step.name)
       if (
@@ -308,3 +313,31 @@ export function execute(d: Dataset, input: Recipe) {
   }
 }
 export type Result = ReturnType<typeof execute>
+
+export function issueFacts(columns: Recipe['columns'], issues: Result['issues']): string[] {
+  const groups = new Map<string, { label: string; count: number; examples: string[] }>()
+  for (const issue of issues) {
+    const key = issue.column_id + ':' + issue.type
+    const column = columns.find((c) => c.id === issue.column_id)!
+    const group = groups.get(key) ?? {
+      label: column.name + ' · ' + issue.type,
+      count: 0,
+      examples: [],
+    }
+    group.count++
+    if (group.examples.length < 3) {
+      const detail = issue.type === 'missing' ? '' : ' (' + clip(issue.reason) + ')'
+      group.examples.push('#' + Number(issue.row_id.slice(1)) + detail)
+    }
+    groups.set(key, group)
+  }
+  return [...groups.values()].map(
+    (g) =>
+      g.label +
+      ': ' +
+      g.count +
+      ' · ' +
+      g.examples.join(', ') +
+      (g.count > g.examples.length ? ', …' : ''),
+  )
+}

@@ -1,8 +1,59 @@
 import { expect, test } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { csv, execute, readCSV } from '../src/data'
+import { csv, execute, issueFacts, readCSV } from '../src/data'
+import { bindDefaultUnits, sourceBasis } from '../src/unit-evidence'
+import { syntheticGoal } from '../src/runner'
 import type { Recipe } from '../shared/contracts'
 const bytes = (s: string) => new TextEncoder().encode(s).buffer
+test('bare values require affirmative, column-bound and consistent evidence', async () => {
+  const d = await readCSV(bytes('duration,other_duration\n1500,3\n2 s,4\n'), 'units.csv')
+  const negated =
+    'Convert duration to seconds. Do not assume bare duration is ms. Convert only values with an explicit suffix.'
+  for (const goal of [
+    negated,
+    'Bare other_duration is ms.',
+    'If bare duration is ms, convert it.',
+    'Bare duration is ms. Bare duration is s.',
+    'Bare duration is ms. Convert only explicitly suffixed values.',
+    'Do not assume the following. Bare duration is ms.',
+    'Bare duration is ms?',
+    '“Bare duration is ms.”',
+  ]) {
+    expect(sourceBasis(d.columns, 'c001', 'ms', goal)).toBeNull()
+  }
+  expect(
+    sourceBasis(d.columns, 'c001', 'ms', 'Bare duration is ms. Bare other_duration is s.'),
+  ).toBe('Bare duration is ms')
+  const column = [{ id: 'c001', name: 'body_mass_g' }]
+  expect(sourceBasis(column, 'c001', 'g', 'Convert body_mass_g to kg.')).toBe('body_mass_g')
+  expect(sourceBasis(column, 'c001', 'g', 'Bare body_mass_g is kg.')).toBeNull()
+  expect(sourceBasis(column, 'c001', 'g', 'Explicit suffixes only.')).toBeNull()
+  const recipe: Recipe = {
+    version: 1,
+    sha256: d.sha256,
+    columns: d.columns,
+    missing: {},
+    steps: [
+      {
+        op: 'convert_unit',
+        column: 'c001',
+        target: 's',
+        name: 'duration_s',
+        default_unit: 'ms',
+        basis: 'Do not assume bare duration is ms',
+      },
+    ],
+  }
+  expect(() => execute(d, recipe)).toThrow(/affirmative/)
+  bindDefaultUnits(d.columns, negated, recipe.steps)
+  expect(recipe.steps[0]).toMatchObject({ default_unit: null, basis: '' })
+  const output = execute(d, recipe)
+  expect(output.rows.map((r) => [r[0], r[2]])).toEqual([
+    ['1500', ''],
+    ['2 s', '2'],
+  ])
+  expect(output.issues.map((i) => i.type)).toEqual(['unspecified_unit'])
+})
 const fixture = readFileSync(new URL('../public/samples/synthetic.csv', import.meta.url), 'utf8')
 const steps: Recipe['steps'] = [
   { op: 'trim_whitespace', columns: ['c003', 'c004'] },
@@ -35,6 +86,16 @@ test('16-record independent golden', async () => {
     raw = JSON.stringify(d.rows)
   const recipe: Recipe = { version: 1, sha256: d.sha256, columns: d.columns, missing: {}, steps }
   const r = execute(d, recipe)
+  const facts = issueFacts(d.columns, r.issues)
+  expect(facts.filter((s) => s.includes(' · missing:'))).toEqual([
+    'note · missing: 1 · #4',
+    'duration · missing: 1 · #7',
+    'success · missing: 1 · #12',
+  ])
+  expect(facts.find((s) => s.includes(' · unmapped:'))).toBe(
+    'success · unmapped: 2 · #8 (Unmapped value "pending"), #11 (Unmapped value "?")',
+  )
+  expect(sourceBasis(d.columns, 'c002', 'ms', syntheticGoal)).toBe('Bare duration is ms')
   expect(r.rows.map((row) => row[4])).toEqual([
     '1.5',
     '1.5',

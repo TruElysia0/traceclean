@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { analyze, syntheticGoal } from './runner'
 import type { Entry, Run } from './runner'
-import { csv, execute, hash, isMissing, readCSV } from './data'
+import { csv, execute, hash, isMissing, readCSV, issueFacts } from './data'
 import type { Dataset, Result } from './data'
 import type { Recipe } from '../shared/contracts'
 import { recipeSchema } from '../shared/contracts'
@@ -240,7 +240,7 @@ export default function App() {
         trace: [],
         preview: { id, recipe, result },
         summary: 'Replayed the imported recipe against the matching source fingerprint.',
-        unresolved: [],
+        unresolved: issueFacts(d.columns, result.issues),
       }
       setRun(local)
       setSaved(local)
@@ -560,6 +560,16 @@ export default function App() {
                       )}
                     </div>
                     <p>{run.summary}</p>
+                    {!!run.unresolved.length && (
+                      <details>
+                        <summary>Unresolved items</summary>
+                        <ul>
+                          {run.unresolved.map((fact) => (
+                            <li key={fact}>{fact}</li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
                     <ol>
                       {run.preview.recipe.steps.map((s, i) => (
                         <li key={i}>

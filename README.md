@@ -20,6 +20,8 @@ UTF-8 comma-separated CSV with headers, optional BOM, quoted commas, quotes and 
 
 Recipes can trim selected columns, map exact values to a declared canonical set, or append a derived unit column. Time converts from ms/s/min to s, length between mm/cm/m, and mass between g/kg. Decimal.js uses 40-digit precision. Inputs allow up to 30 significant digits and explicit exponents from −30 through 30. Explicit suffixes take priority. For bare values, name the source explicitly in the goal, e.g. `Bare duration is ms.`, or use a unit-bearing source header. Unknown units, invalid numerics and unmapped values remain visible. Empty strings are missing. Additional missing tokens are column-specific. Duplicate groups compare all raw fields and are retained.
 
+The browser checks the full goal before accepting a proposed default unit. Use an affirmative source declaration such as `Bare duration is ms.` or `Convert body_mass_g from g to kg.` A conflicting header, a negation, or wording outside the supported declaration and instruction forms leaves bare values unconverted. Review the displayed rule before Apply. Replay rejects a saved default whose recorded basis cannot support the named source and unit. Unresolved-item summaries are calculated from the executor's issues for both live runs and replay. The trace retains the original model arguments for inspection.
+
 The synthetic fixture contains 16 deliberately constructed anomaly cases. Palmer Penguins contains 344 curated scientific observations by the Palmer Station LTER team. Its fixed CC0 copy declares NA in four measurement fields and sex. [Sample authors, upstream revision and fingerprints](public/samples/SOURCES.md)
 
 ## Architecture and privacy

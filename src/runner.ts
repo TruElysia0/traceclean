@@ -1,6 +1,7 @@
 import { callSchema, model, params } from '../shared/contracts'
-import type { History, Recipe, Step } from '../shared/contracts'
-import { clip, execute, hash, profile, rowId } from './data'
+import type { History, Recipe } from '../shared/contracts'
+import { clip, execute, hash, profile, rowId, issueFacts } from './data'
+import { bindDefaultUnits } from './unit-evidence'
 import type { Dataset, Result } from './data'
 import { z } from 'zod'
 
@@ -72,45 +73,6 @@ function requestBody(
   if (measure(body) > 49152)
     throw Error('Summary exceeds 48 KiB. Narrow the goal or select a smaller input.')
   return body
-}
-function validateBasis(d: Dataset, goal: string, steps: Step[]) {
-  for (const s of steps) {
-    if (s.op !== 'convert_unit' || !s.default_unit) continue
-    const name = d.columns.find((c) => c.id === s.column)?.name
-    if (name && new RegExp('(?:_|\\(|\\[)' + s.default_unit + '(?:$|\\)|\\])', 'i').test(name)) {
-      s.basis = name
-      continue
-    }
-    const u = s.default_unit + '(?![a-zA-Z])'
-    const sourcePattern = new RegExp(
-      '(?:\\bfrom\\s+|(?:\\bsource unit|\\bdefault unit|源单位|默认单位)\\s*(?:is|of|=|:|为|是)?\\s*)' +
-        u,
-      'i',
-    )
-    const barePattern = new RegExp(
-      '(?:\\bbare\\b|无后缀|裸数)[^,;。；]{0,80}?(?:\\bis|\\bin|\\bare|=|:|为|是)\\s*' + u,
-      'i',
-    )
-    const sentences = goal
-      .split(/[.;。；\n]/)
-      .map((x) => x.trim())
-      .filter(Boolean)
-    const source = sentences.find(
-      (x) =>
-        name &&
-        x.toLowerCase().includes(name.toLowerCase()) &&
-        (sourcePattern.test(x) || barePattern.test(x)),
-    )
-    if (source) {
-      s.basis = source
-      continue
-    }
-    throw Error(
-      'No explicit source-unit evidence for ' +
-        s.default_unit +
-        '. Use default_unit:null and basis:"" for bare values.',
-    )
-  }
 }
 export async function analyze(
   d: Dataset,
@@ -208,7 +170,7 @@ export async function analyze(
       if (name === 'preview_recipe') {
         const wire = z.strictObject({ recipe_json: z.string().max(12000) }).parse(args)
         const { steps } = params[name].parse({ steps: JSON.parse(wire.recipe_json) })
-        validateBasis(d, goal, steps)
+        bindDefaultUnits(d.columns, goal, steps)
         const recipe: Recipe = { version: 1, sha256: d.sha256, columns: d.columns, missing, steps }
         const output = execute(d, recipe)
         const fingerprint = await hash(new TextEncoder().encode(JSON.stringify(recipe)).buffer)
@@ -219,14 +181,12 @@ export async function analyze(
           diffExamples: output.diffs
             .slice(0, 20)
             .map((x) => ({ ...x, raw: clip(x.raw), final: clip(x.final) })),
-          derivedExamples: output.derived
-            .slice(0, 3)
-            .map((x) => ({
-              row_id: x.row_id,
-              input: clip(x.input),
-              value: x.result,
-              status: x.status,
-            })),
+          derivedExamples: output.derived.slice(0, 3).map((x) => ({
+            row_id: x.row_id,
+            input: clip(x.input),
+            value: x.result,
+            status: x.status,
+          })),
         }
       }
       if (name === 'finish_plan') {
@@ -242,8 +202,8 @@ export async function analyze(
           goal,
           trace,
           preview,
-          summary: p.summary,
-          unresolved: p.unresolved,
+          summary: `Preview covers ${d.rows.length} records, ${preview.result.metrics.changed} changed original cells and ${preview.result.metrics.successful} generated values.`,
+          unresolved: issueFacts(d.columns, preview.result.issues),
         }
       }
     } catch (cause) {

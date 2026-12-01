@@ -6,8 +6,9 @@ import assert from 'node:assert/strict'
 const require = createRequire(import.meta.url)
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const scenario = process.argv[2] || 'synthetic'
-assert(['synthetic', 'penguins', 'unspecified'].includes(scenario))
-const origin = 'https://traceclean.yaopenghan01.workers.dev'
+assert(['synthetic', 'penguins', 'unspecified', 'controlled-negation'].includes(scenario))
+const controlled = scenario === 'controlled-negation'
+const origin = process.env.TRACECLEAN_TEST_ORIGIN || 'https://traceclean.yaopenghan01.workers.dev'
 const out = path.resolve(process.argv[3] || 'docs/evidence', scenario)
 await fs.mkdir(out, { recursive: true })
 const browser = await chromium.launch({ channel: 'msedge', headless: true })
@@ -16,6 +17,48 @@ try {
   assert.equal((await ctx.cookies()).length, 0)
   const page = await ctx.newPage(),
     requests = []
+  if (controlled) {
+    await page.route('**/api/agent/step', async (route) => {
+      const { history } = route.request().postDataJSON()
+      const id = history.length ? JSON.parse(history.at(-1).result).preview_id : null
+      if (history.length) assert.ok(id, 'Browser must have computed an actual preview ID')
+      const args = id
+        ? {
+            preview_id: id,
+            summary: 'Invalid model claim: converted 1500 to 1.5.',
+            unresolved: ['Wrong model issue.'],
+          }
+        : {
+            recipe_json: JSON.stringify([
+              {
+                op: 'convert_unit',
+                column: 'c001',
+                target: 's',
+                name: 'duration_s',
+                default_unit: 'ms',
+                basis: '',
+              },
+            ]),
+          }
+      await route.fulfill({
+        json: {
+          call: {
+            id: 'controlled-' + history.length,
+            type: 'function',
+            function: {
+              name: id ? 'finish_plan' : 'preview_recipe',
+              arguments: JSON.stringify(args),
+            },
+          },
+          trace: { responseId: 'controlled-test' },
+        },
+      })
+    })
+  }
+  let outbound = 0
+  page.on('request', (r) => {
+    if (r.url().endsWith('/api/agent/step')) outbound++
+  })
   page.on('response', (r) => {
     if (r.url().endsWith('/api/agent/step'))
       requests.push({ status: r.status(), ray: r.headers()['cf-ray'] })
@@ -23,8 +66,12 @@ try {
   const response = await page.goto(origin, { timeout: 60000 })
   assert.equal(response.status(), 200)
   const health = await (await ctx.request.get(origin + '/api/health')).json()
-  if (process.env.EXPECT_BUILD) assert.ok(health.revision?.startsWith(process.env.EXPECT_BUILD), 'Expected deployment is not live yet')
-  if (scenario === 'unspecified') {
+  if (process.env.EXPECT_BUILD)
+    assert.ok(
+      health.revision?.startsWith(process.env.EXPECT_BUILD),
+      'Expected deployment is not live yet',
+    )
+  if (scenario === 'unspecified' || controlled) {
     await page
       .locator('input[type=file]')
       .first()
@@ -36,7 +83,9 @@ try {
     await page
       .getByLabel('Cleaning goal')
       .fill(
-        'Convert duration to a new duration_s column in seconds. Preserve values with unknown source units.',
+        controlled
+          ? 'Convert duration to seconds. Do not assume bare duration is ms. Convert only values with an explicit suffix.'
+          : 'Convert duration to a new duration_s column in seconds. Preserve values with unknown source units.',
       )
   } else
     await page
@@ -68,7 +117,7 @@ try {
     )
     throw Error(await page.getByRole('alert').textContent())
   }
-  const before = requests.length
+  const before = outbound
   await apply.click()
   async function save(label, name) {
     const pending = page.waitForEvent('download')
@@ -78,16 +127,19 @@ try {
   await save('Cleaned CSV', 'traceclean.cleaned.csv')
   await save('Audit JSON', 'traceclean.audit.json')
   await save('Recipe JSON', 'traceclean.recipe.json')
-  assert.equal(requests.length, before)
+  assert.equal(outbound, before)
   const audit = JSON.parse(await fs.readFile(path.join(out, 'traceclean.audit.json'), 'utf8'))
   const receipt = {
+    responseSource: controlled
+      ? 'controlled browser regression; no provider inference'
+      : 'live Workers AI',
     revision: health.revision,
     origin,
     asset: await page.locator('script[type=module]').first().getAttribute('src'),
     time: new Date().toISOString(),
     anonymous: true,
     requests,
-    applyModelRequests: requests.length - before,
+    applyModelRequests: outbound - before,
     replayVerified: false,
   }
   console.log(
@@ -99,6 +151,14 @@ try {
     }),
   )
   if (scenario === 'synthetic') {
+    assert.deepEqual(
+      audit.execution.unresolved.filter((s) => s.includes(' · missing:')),
+      ['note · missing: 1 · #4', 'duration · missing: 1 · #7', 'success · missing: 1 · #12'],
+    )
+    assert.equal(
+      audit.execution.unresolved.find((s) => s.includes(' · unmapped:')),
+      'success · unmapped: 2 · #8 (Unmapped value "pending"), #11 (Unmapped value "?")',
+    )
     assert.equal(audit.metrics.changed, 15)
     assert.equal(audit.metrics.successful, 11)
     assert.equal(audit.metrics.unfilled, 5)
@@ -109,14 +169,37 @@ try {
     assert.equal(audit.metrics.successful, 342)
     assert.equal(audit.derived[0].result, '3.75')
   }
-  if (scenario === 'unspecified') {
+  if (scenario === 'unspecified' || controlled) {
     assert.equal(audit.derived[0].status, 'unspecified_unit')
     assert.equal(audit.derived[1].result, '2')
+  }
+  if (controlled) {
+    assert.equal(audit.recipe.steps[0].default_unit, null)
+    assert.equal(audit.recipe.steps[0].basis, '')
+    assert.equal(audit.derived[0].result, '')
+    assert.equal(audit.derived[0].raw, '1500')
+    assert.equal(audit.execution.unresolved.length, 1)
+    assert.match(audit.execution.unresolved[0], /duration · unspecified_unit: 1 · #1/)
+    assert.doesNotMatch(
+      audit.execution.summary + JSON.stringify(audit.execution.unresolved),
+      /Wrong model|1\.5/,
+    )
+    assert.deepEqual(
+      (await fs.readFile(path.join(out, 'traceclean.cleaned.csv'), 'utf8'))
+        .trimEnd()
+        .split(/\r?\n/),
+      ['duration,duration_s', '1500,', '2 s,2'],
+    )
+    receipt.rows = [
+      ['1500', ''],
+      ['2 s', '2'],
+    ]
+    receipt.unresolved = audit.execution.unresolved
   }
   if (process.argv.includes('--replay')) {
     await page.reload()
     const original =
-      scenario === 'unspecified'
+      scenario === 'unspecified' || controlled
         ? {
             name: 'unknown.csv',
             mimeType: 'text/csv',
@@ -138,8 +221,9 @@ try {
     const replay = JSON.parse(await fs.readFile(path.join(out, 'replayed.tmp'), 'utf8'))
     for (const k of ['diffs', 'derived', 'issues', 'metrics', 'recipe', 'duplicates'])
       assert.deepEqual(replay[k], audit[k])
+    assert.deepEqual(replay.execution.unresolved, audit.execution.unresolved)
     await fs.unlink(path.join(out, 'replayed.tmp'))
-    assert.equal(requests.length, before)
+    assert.equal(outbound, before)
     receipt.replayVerified = true
     console.log(
       'Replay matched CSV bytes, diffs, provenance, issues and metrics with zero new model requests.',
