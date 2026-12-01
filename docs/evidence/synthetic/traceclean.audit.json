@@ -1,5 +1,6 @@
 {
   "appVersion": "1.0",
+  "revision": "913c286fa0f3ca03db7dedbff79c1aa4cfd7dfb1",
   "engineVersion": 1,
   "input": {
     "filename": "synthetic.csv",
@@ -68,22 +69,22 @@
     ]
   },
   "execution": {
-    "id": "5ed4640b-8576-48a5-b977-e71224329494",
-    "started": "2026-12-01T07:27:34.625Z",
+    "id": "caa0aa32-29f9-4e78-9eae-6554bd52e2c9",
+    "started": "2026-12-01T07:42:37.010Z",
     "model": "@cf/zai-org/glm-4.7-flash",
     "goal": "Trim whitespace from both columns: success and note. In success, use this exact mapping: {\"TRUE\":\"true\",\"1\":\"true\",\"yes\":\"true\",\"success\":\"true\",\"FALSE\":\"false\",\"0\":\"false\",\"no\":\"false\",\"failure\":\"false\"}. The canonical values are true and false. Preserve other values as unknown. Append duration_s in seconds. Bare duration is ms. Prefer explicit suffixes. Report missing fields and exact duplicates.",
     "trace": [
       {
         "turn": 1,
-        "ms": 1684,
+        "ms": 1511,
         "tool": "profile_dataset",
-        "callId": "chatcmpl-tool-b1bf3a848185bd1e",
+        "callId": "chatcmpl-tool-93b93d6a15692476",
         "usage": {
-          "prompt_tokens": 1054,
+          "prompt_tokens": 950,
           "completion_tokens": 28,
-          "total_tokens": 1082
+          "total_tokens": 978
         },
-        "responseId": "chatcmpl-a0a8c349a9cd3632",
+        "responseId": "chatcmpl-80b7de2910bdbad6",
         "args": {
           "columns": [
             "c001",
@@ -324,15 +325,15 @@
       },
       {
         "turn": 2,
-        "ms": 4739,
+        "ms": 4853,
         "tool": "preview_recipe",
-        "callId": "chatcmpl-tool-853b1433e4cb967d",
+        "callId": "chatcmpl-tool-bea0b79155f08e51",
         "usage": {
-          "prompt_tokens": 1554,
-          "completion_tokens": 235,
-          "total_tokens": 1789
+          "prompt_tokens": 1450,
+          "completion_tokens": 123,
+          "total_tokens": 1573
         },
-        "responseId": "chatcmpl-a39b160ba5fa7f36",
+        "responseId": "chatcmpl-ab468b9fc38716b4",
         "args": {
           "recipe_json": "[{\"op\":\"trim_whitespace\",\"columns\":[\"c003\",\"c004\"]},{\"op\":\"map_values\",\"column\":\"c003\",\"mapping\":{\"TRUE\":\"true\",\"1\":\"true\",\"yes\":\"true\",\"success\":\"true\",\"FALSE\":\"false\",\"0\":\"false\",\"no\":\"false\",\"failure\":\"false\"},\"canonical\":[\"true\",\"false\"]},{\"op\":\"convert_unit\",\"column\":\"c002\",\"target\":\"s\",\"name\":\"duration_s\",\"default_unit\":\"ms\",\"basis\":\"duration\"}]"
         },
@@ -517,20 +518,22 @@
       },
       {
         "turn": 3,
-        "ms": 3263,
+        "ms": 14345,
         "tool": "finish_plan",
-        "callId": "chatcmpl-tool-9c7fe22a5c18b15a",
+        "callId": "chatcmpl-tool-b81c47abd5dd1c17",
         "usage": {
-          "prompt_tokens": 2275,
-          "completion_tokens": 160,
-          "total_tokens": 2435
+          "prompt_tokens": 2309,
+          "completion_tokens": 146,
+          "total_tokens": 2455
         },
-        "responseId": "chatcmpl-85a0edf89fe39cc8",
+        "responseId": "chatcmpl-ad6553f0a64221e4",
         "args": {
           "preview_id": "p_d6a54006b56bc15b",
-          "summary": "Trimmed whitespace from success (c003) and note (c004). Mapped success values to true/false per the specified mapping; other values preserved as unknown. Converted duration (c002) to seconds, deriving duration_s. Found 3 missing values, 2 duplicate records (r000015, r000016), 2 unmapped values, 1 unsupported unit, and 3 invalid numbers.",
+          "summary": "Trimmed whitespace from success (c003) and note (c004). Mapped success values to true/false per the specified mapping; other values preserved as unknown. Converted duration (c002) to seconds, deriving duration_s. Found 1 duplicate group (2 records) and 3 missing values in duration. 2 unmapped success values and 1 unsupported unit (min) were encountered.",
           "unresolved": [
-            "3 missing values in duration (c002), 2 duplicate records (r000015, r000016), 2 unmapped success values, 1 unsupported unit, 3 invalid numbers"
+            "2 unmapped success values (pending, true) remain as unknown",
+            "1 unsupported unit (min) in duration was not converted",
+            "3 missing duration values"
           ]
         },
         "result": {
@@ -538,9 +541,11 @@
         }
       }
     ],
-    "summary": "Trimmed whitespace from success (c003) and note (c004). Mapped success values to true/false per the specified mapping; other values preserved as unknown. Converted duration (c002) to seconds, deriving duration_s. Found 3 missing values, 2 duplicate records (r000015, r000016), 2 unmapped values, 1 unsupported unit, and 3 invalid numbers.",
+    "summary": "Trimmed whitespace from success (c003) and note (c004). Mapped success values to true/false per the specified mapping; other values preserved as unknown. Converted duration (c002) to seconds, deriving duration_s. Found 1 duplicate group (2 records) and 3 missing values in duration. 2 unmapped success values and 1 unsupported unit (min) were encountered.",
     "unresolved": [
-      "3 missing values in duration (c002), 2 duplicate records (r000015, r000016), 2 unmapped success values, 1 unsupported unit, 3 invalid numbers"
+      "2 unmapped success values (pending, true) remain as unknown",
+      "1 unsupported unit (min) in duration was not converted",
+      "3 missing duration values"
     ],
     "preview_id": "p_d6a54006b56bc15b"
   },

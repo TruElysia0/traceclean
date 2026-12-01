@@ -1,0 +1,218 @@
+{
+  "appVersion": "1.0",
+  "revision": "913c286fa0f3ca03db7dedbff79c1aa4cfd7dfb1",
+  "engineVersion": 1,
+  "input": {
+    "filename": "unknown.csv",
+    "bytes": 18,
+    "sha256": "5f51e5bcc1af86106b5ea852b15872c01aeb609cf04897a396369ce6efb1476d",
+    "rows": 2,
+    "columns": 1,
+    "source": "User file"
+  },
+  "recipe": {
+    "version": 1,
+    "sha256": "5f51e5bcc1af86106b5ea852b15872c01aeb609cf04897a396369ce6efb1476d",
+    "columns": [
+      {
+        "id": "c001",
+        "name": "duration"
+      }
+    ],
+    "missing": {},
+    "steps": [
+      {
+        "op": "convert_unit",
+        "column": "c001",
+        "target": "s",
+        "name": "duration_s",
+        "default_unit": null,
+        "basis": ""
+      }
+    ]
+  },
+  "execution": {
+    "id": "a6ef0d55-8904-489e-abad-6a388923811d",
+    "started": "2026-12-01T07:41:34.542Z",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "goal": "Convert duration to a new duration_s column in seconds. Preserve values with unknown source units.",
+    "trace": [
+      {
+        "turn": 1,
+        "ms": 1769,
+        "tool": "preview_recipe",
+        "callId": "chatcmpl-tool-8a7d06e5d098862f",
+        "usage": {
+          "prompt_tokens": 820,
+          "completion_tokens": 45,
+          "total_tokens": 865
+        },
+        "responseId": "chatcmpl-8399f99d9827ed23",
+        "args": {
+          "recipe_json": "[{\"op\":\"convert_unit\",\"column\":\"c001\",\"target\":\"s\",\"name\":\"duration_s\",\"default_unit\":null,\"basis\":\"\"}]"
+        },
+        "result": {
+          "preview_id": "p_356414cb09792d03",
+          "metrics": {
+            "changed": 0,
+            "added": 1,
+            "derivedCells": 2,
+            "successful": 1,
+            "unfilled": 1,
+            "rawMissing": 0,
+            "normalizedMissing": 0,
+            "duplicateGroups": 0,
+            "duplicateRecords": 0,
+            "issueCounts": {
+              "unspecified_unit": 1
+            }
+          },
+          "diffExamples": [],
+          "derivedExamples": [
+            {
+              "row_id": "r000001",
+              "input": "1500",
+              "value": "",
+              "status": "unspecified_unit"
+            },
+            {
+              "row_id": "r000002",
+              "input": "2 s",
+              "value": "2",
+              "status": "success"
+            }
+          ]
+        }
+      },
+      {
+        "turn": 2,
+        "ms": 2749,
+        "tool": "preview_recipe",
+        "callId": "chatcmpl-tool-b5e889134e849e96",
+        "usage": {
+          "prompt_tokens": 1131,
+          "completion_tokens": 123,
+          "total_tokens": 1254
+        },
+        "responseId": "chatcmpl-9f2ee780e62ebf0b",
+        "args": {
+          "recipe_json": "[{\"op\":\"convert_unit\",\"column\":\"c001\",\"target\":\"s\",\"name\":\"duration_s\",\"default_unit\":null,\"basis\":\"\"}]"
+        },
+        "result": {
+          "preview_id": "p_356414cb09792d03",
+          "metrics": {
+            "changed": 0,
+            "added": 1,
+            "derivedCells": 2,
+            "successful": 1,
+            "unfilled": 1,
+            "rawMissing": 0,
+            "normalizedMissing": 0,
+            "duplicateGroups": 0,
+            "duplicateRecords": 0,
+            "issueCounts": {
+              "unspecified_unit": 1
+            }
+          },
+          "diffExamples": [],
+          "derivedExamples": [
+            {
+              "row_id": "r000001",
+              "input": "1500",
+              "value": "",
+              "status": "unspecified_unit"
+            },
+            {
+              "row_id": "r000002",
+              "input": "2 s",
+              "value": "2",
+              "status": "success"
+            }
+          ]
+        }
+      },
+      {
+        "turn": 3,
+        "ms": 2256,
+        "tool": "finish_plan",
+        "callId": "chatcmpl-tool-a8cf99c4e00ac9fb",
+        "usage": {
+          "prompt_tokens": 894,
+          "completion_tokens": 72,
+          "total_tokens": 966
+        },
+        "responseId": "chatcmpl-a16ee86aa51d6e21",
+        "args": {
+          "preview_id": "p_356414cb09792d03",
+          "summary": "Added duration_s column with values in seconds. Row 1 (1500) has an unspecified unit and is left empty. Row 2 (2 s) converted to 2 seconds.",
+          "unresolved": []
+        },
+        "result": {
+          "confirmedPreview": "p_356414cb09792d03"
+        }
+      }
+    ],
+    "summary": "Added duration_s column with values in seconds. Row 1 (1500) has an unspecified unit and is left empty. Row 2 (2 s) converted to 2 seconds.",
+    "unresolved": [],
+    "preview_id": "p_356414cb09792d03"
+  },
+  "headers": [
+    "duration",
+    "duration_s"
+  ],
+  "diffs": [],
+  "derived": [
+    {
+      "row_id": "r000001",
+      "column_id": "d1",
+      "source_id": "c001",
+      "raw": "1500",
+      "input": "1500",
+      "unit": null,
+      "basis": null,
+      "result": "",
+      "status": "unspecified_unit",
+      "operation": "op1"
+    },
+    {
+      "row_id": "r000002",
+      "column_id": "d1",
+      "source_id": "c001",
+      "raw": "2 s",
+      "input": "2 s",
+      "unit": "s",
+      "basis": "explicit suffix",
+      "result": "2",
+      "status": "success",
+      "operation": "op1"
+    }
+  ],
+  "issues": [
+    {
+      "type": "unspecified_unit",
+      "row_id": "r000001",
+      "column_id": "c001",
+      "raw": "1500",
+      "reason": "Cannot convert \"1500\" to s"
+    }
+  ],
+  "duplicates": [],
+  "export": {
+    "escapeRule": "Prefix = + - @ TAB CR with an apostrophe in spreadsheet-safe CSV only.",
+    "escaped": []
+  },
+  "metrics": {
+    "changed": 0,
+    "added": 1,
+    "derivedCells": 2,
+    "successful": 1,
+    "unfilled": 1,
+    "rawMissing": 0,
+    "normalizedMissing": 0,
+    "duplicateGroups": 0,
+    "duplicateRecords": 0,
+    "issueCounts": {
+      "unspecified_unit": 1
+    }
+  }
+}

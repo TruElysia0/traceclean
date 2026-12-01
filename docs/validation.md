@@ -1,4 +1,4 @@
-# Phase 0 verification
+# TraceClean validation
 
 ## Phase 1 and 2 implementation checks
 
@@ -9,6 +9,22 @@ The first anonymous production agent request failed with HTTP 502. Subsequent at
 At commit `74d1c39` a fresh Edge context loaded the fixed synthetic input from the public site, ran the live model, applied the preview and downloaded all three files. Three model requests returned HTTP 200, with Ray IDs `a6305eb87c3a7373-SIN`, `a6305ec31dba7373-SIN`, and `a6305ee0cbf77373-SIN`. The calls were profile_dataset (1,082 tokens), preview_recipe (1,789), and finish_plan (2,435). The result met the independent golden counts. Apply added zero model requests.
 
 The pinned upstream Penguins file has 344 data records, 333 complete records, and 19 missing fields when the documented NA tokens are counted. The source, license, revision and input SHA-256 for both samples are in [sample provenance](../public/samples/SOURCES.md).
+
+### Public workbench and same-file replay
+
+Fresh Edge contexts with zero initial cookies opened the public Worker on December 1. Each run selected a bundled file or uploaded a small CSV, ran live GLM inference, applied the reviewed recipe and downloaded its cleaned CSV, recipe and audit. After refreshing, the browser selected the original bytes and imported the downloaded recipe. All three replays reproduced the cleaned CSV byte for byte, the complete diffs, issues, per-cell provenance, duplicate groups, metrics and exact recipe. Network listeners counted zero additional model requests during Apply and Replay.
+
+| Input | Verified application commit | Real requests | Prompt / completion tokens | Sum of request times | Observed output |
+| --- | --- | ---: | ---: | ---: | --- |
+| [Synthetic log](evidence/synthetic) | `913c286` | 3 | 4,709 / 297 | 20.709 s | All 16 exported status values, IDs and converted durations matched the independent golden. |
+| [Palmer Penguins](evidence/penguins) | `88ec177` | 4 | 6,966 / 297 | 17.216 s | All 344 original rows and eight fields matched the source. An independent g÷1000 check matched every derived field. 342 values were generated, two were missing, and the first mass was 3.75 kg. |
+| [Unspecified source unit](evidence/unspecified) | `913c286` | 3 | 2,845 / 240 | 6.774 s | For the uploaded duration column, bare 1500 produced an empty result with unspecified_unit. The explicit 2 s produced 2. |
+
+Each evidence directory contains the actual three downloads and a browser receipt with revision, served asset, HTTP status and Cloudflare Ray IDs. The per-turn trace records the model's actual tool selection and timing. The Penguins default goal was clarified between these two application revisions. Its earlier runs include a rejected invented operation, a finish request for an unknown preview and a provider 3030 error. The Worker now offers finish only for a current valid preview and restricts the available tools after the preview budget is spent. The browser independently verifies the returned preview ID. Successful examples do not guarantee a valid plan for every instruction.
+
+The [production boundary checks](evidence/browser-boundaries.json) recorded the visible rejection of a duplicate header at column 2, a wrong-width first record, and a recipe applied to a one-byte-altered original. Canceling one dispatched live request preserved the original table and a prior local export and exposed no new Apply action. The test did not deliberately exhaust the account's daily free quota or force a provider timeout. The earlier production 429 and recovery are recorded below.
+
+The optional live check uses Playwright and Edge. From the repository run `node tests/live-check.mjs synthetic docs/evidence --replay`, replacing synthetic with penguins or unspecified as needed. Set PLAYWRIGHT_MODULE to an installed Playwright module path if it is outside this project. This command calls the free production model and replaces the selected output directory's successful evidence files. Pass another output directory to keep a new run separately.
 
 All dates below use Beijing time (UTC+8).
 

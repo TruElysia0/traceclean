@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "sha256": "5f51e5bcc1af86106b5ea852b15872c01aeb609cf04897a396369ce6efb1476d",
+  "columns": [
+    {
+      "id": "c001",
+      "name": "duration"
+    }
+  ],
+  "missing": {},
+  "steps": [
+    {
+      "op": "convert_unit",
+      "column": "c001",
+      "target": "s",
+      "name": "duration_s",
+      "default_unit": null,
+      "basis": ""
+    }
+  ]
+}

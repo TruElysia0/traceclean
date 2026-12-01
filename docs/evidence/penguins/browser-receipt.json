@@ -1,0 +1,27 @@
+{
+  "revision": "88ec17765df795f8cf818762eb13c6cd306bf21f",
+  "origin": "https://traceclean.yaopenghan01.workers.dev",
+  "asset": "/assets/index-DnNccur4.js",
+  "time": "2026-12-01T07:44:01.300Z",
+  "anonymous": true,
+  "requests": [
+    {
+      "status": 200,
+      "ray": "a630765d5cf4fd9b-SIN"
+    },
+    {
+      "status": 200,
+      "ray": "a63076769e0bfd9b-SIN"
+    },
+    {
+      "status": 200,
+      "ray": "a63076ac1d03fd9b-SIN"
+    },
+    {
+      "status": 200,
+      "ray": "a63076b69cdffd9b-SIN"
+    }
+  ],
+  "applyModelRequests": 0,
+  "replayVerified": true
+}

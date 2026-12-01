@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "sha256": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
+  "columns": [
+    {
+      "id": "c001",
+      "name": "species"
+    },
+    {
+      "id": "c002",
+      "name": "island"
+    },
+    {
+      "id": "c003",
+      "name": "bill_length_mm"
+    },
+    {
+      "id": "c004",
+      "name": "bill_depth_mm"
+    },
+    {
+      "id": "c005",
+      "name": "flipper_length_mm"
+    },
+    {
+      "id": "c006",
+      "name": "body_mass_g"
+    },
+    {
+      "id": "c007",
+      "name": "sex"
+    },
+    {
+      "id": "c008",
+      "name": "year"
+    }
+  ],
+  "missing": {
+    "c003": [
+      "NA"
+    ],
+    "c004": [
+      "NA"
+    ],
+    "c005": [
+      "NA"
+    ],
+    "c006": [
+      "NA"
+    ],
+    "c007": [
+      "NA"
+    ]
+  },
+  "steps": [
+    {
+      "op": "convert_unit",
+      "column": "c006",
+      "target": "kg",
+      "name": "body_mass_kg",
+      "default_unit": "g",
+      "basis": "body_mass_g"
+    }
+  ]
+}

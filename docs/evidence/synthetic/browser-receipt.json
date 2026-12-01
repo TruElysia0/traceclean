@@ -1,0 +1,23 @@
+{
+  "revision": "913c286fa0f3ca03db7dedbff79c1aa4cfd7dfb1",
+  "origin": "https://traceclean.yaopenghan01.workers.dev",
+  "asset": "/assets/index-F0hPRX64.js",
+  "time": "2026-12-01T07:42:58.579Z",
+  "anonymous": true,
+  "requests": [
+    {
+      "status": 200,
+      "ray": "a63074c0685cfd88-SIN"
+    },
+    {
+      "status": 200,
+      "ray": "a63074c9e87dfd88-SIN"
+    },
+    {
+      "status": 200,
+      "ray": "a63074e84e60fd88-SIN"
+    }
+  ],
+  "applyModelRequests": 0,
+  "replayVerified": true
+}

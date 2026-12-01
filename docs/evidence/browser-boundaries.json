@@ -1,0 +1,9 @@
+{
+  "time": "2026-12-01T07:45:19.954Z",
+  "checks": [
+    "Empty or duplicate header at column 2.",
+    "Source record #1 has 1 fields; expected 2.",
+    "Recipe requires the exact original file (SHA-256 and headers).",
+    "Canceled one dispatched live request. Original table and previous applied download remained available, with no new Apply action or subsequent model request."
+  ]
+}
